@@ -9,30 +9,38 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 COMMIT=0
 [ "${1:-}" = "--commit" ] && COMMIT=1
 
-# Remove personal data from the repo copy. Runs after every sync.
+# Remove personal data from a staged copy rooted at $1.
 scrub() {
-    local s="$STORE/.local/state/noctalia/settings.toml"
+    local s="$1/.local/state/noctalia/settings.toml"
     if [ -f "$s" ]; then
         # [location] holds latitude/longitude for weather/nightlight.
         perl -0pi -e 's/^\[location\]\n(?:(?!\[)[^\n]*\n)*//m' "$s"
     fi
     # Absolute home paths -> portable token (restored by install.sh).
-    replace_in_text_files "$STORE" "$HOME" "$HOME_TOKEN"
+    replace_in_text_files "$1" "$HOME" "$HOME_TOKEN"
 }
 
-mkdir -p "$STORE"
+# 1. Copy into a temp dir and scrub there, so ./home never holds unscrubbed data,
+#    even if a copy fails halfway.
+STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
+ENTRIES=()
 while IFS= read -r entry; do
-    src="$HOME/$entry"
-    if [ ! -e "$src" ]; then
+    if [ ! -e "$HOME/$entry" ] && [ ! -L "$HOME/$entry" ]; then
         warn "missing on this machine, skipped: ~/$entry"
         continue
     fi
     info "~/$entry"
-    # --delete keeps the repo an exact mirror of each tracked directory.
-    copy_entry "$src" "$STORE/$entry" --delete --delete-excluded
+    copy_entry "$HOME/$entry" "$STAGE/$entry"
+    ENTRIES+=("$entry")
 done < <(manifest_entries)
+scrub "$STAGE"
 
-scrub
+# 2. Mirror the scrubbed copy into ./home (--delete: files removed locally go away here too).
+mkdir -p "$STORE"
+for entry in "${ENTRIES[@]}"; do
+    copy_entry "$STAGE/$entry" "$STORE/$entry" --delete --delete-excluded --checksum
+done
 
 cd "$REPO_DIR"
 git add -A home manifest.txt

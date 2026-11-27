@@ -35,6 +35,8 @@ copy_entry() {
     if [ -d "$src" ] && [ ! -L "$src" ]; then  # symlinks are copied as links
         rsync -a "${EXCLUDES[@]}" "$@" "$src/" "$dst/"
     else
-        rsync -a "$@" "$src" "$dst"
+        # Copy into the parent dir (same basename): an existing symlink-to-dir at $dst
+        # is then replaced, instead of rsync following it and writing inside its target.
+        rsync -a "$@" "$src" "$(dirname "$dst")/"
     fi
 }
