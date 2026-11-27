@@ -54,3 +54,4 @@ adjust-cell-height = 10%
 # resize-overlay-duration = 4s 200ms
 
 background-blur = true
+theme = noctalia
