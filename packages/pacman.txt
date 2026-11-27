@@ -12,6 +12,9 @@ gnome-text-editor   # EDITOR
 gnome-calculator    # CALCULATOR
 brave-bin           # BROWSER
 rsync
+hyprpolkitagent       # user service, enabled by setup.sh
+openssh               # ssh-agent.socket, enabled by setup.sh
+kdeconnect            # daemon starts via its own /etc/xdg/autostart entry
 
 # Theming referenced by gtk-4.0/settings.ini and vicinae
 adw-gtk-theme
@@ -49,8 +52,8 @@ wl-clipboard
 
 # Editor (extensions: packages/vscodium-extensions.txt) + its font
 vscodium
-ttf-ibm-plex          # IBM Plex Mono (editor.fontFamily)
-ttc-iosevka           # Iosevka (editor.fontFamily)
+ttf-ibm-plex          # IBM Plex Mono
+ttc-iosevka           # Iosevka (editor.fontFamily); Greybeard (terminal) is in the dotfiles fonts
 
 # AI coding agent (stable). The beta comes from npm as `opencode-beta`, see setup.sh.
 opencode

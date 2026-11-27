@@ -91,7 +91,18 @@ if [ "${1:-}" != "--no-install" ]; then
     "$REPO_DIR/install.sh"
 fi
 
-# --- 9. VSCodium extensions (Open VSX) + tsgo (TypeScript 7 native preview, from the VS Marketplace)
+# --- 9. Startup: systemd user units (start at next login)
+# caffeine-lid-sync.service comes from the dotfiles, the rest from packages.
+systemctl --user daemon-reload
+for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket caffeine-lid-sync.service; do
+    if systemctl --user cat "$unit" >/dev/null 2>&1; then
+        systemctl --user is-enabled -q "$unit" 2>/dev/null || { info "Enabling $unit"; systemctl --user enable "$unit"; }
+    else
+        warn "$unit not found (package or dotfiles missing?), not enabled"
+    fi
+done
+
+# --- 10. VSCodium extensions (Open VSX) + tsgo (TypeScript 7 native preview, from the VS Marketplace)
 if command -v codium >/dev/null; then
     installed=$(codium --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
     while IFS= read -r ext; do

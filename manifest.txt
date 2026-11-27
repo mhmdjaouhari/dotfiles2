@@ -16,6 +16,8 @@ Pictures/bg
 
 # --- Fonts (Aktiv Grotesk = Noctalia shell font)
 .local/share/fonts/Dalton Maag Limited
+# Greybeard 12-15px (VSCodium terminal), Allo, Geist (installed via Font Manager)
+.local/share/fonts/Unknown Vendor
 
 # --- Shell: zsh (cachyos-zsh-config + powerlevel10k)
 .zshrc
@@ -36,6 +38,14 @@ Pictures/bg
 # --- Vicinae launcher: config + installed store extensions (keepassxc, wifi-commander)
 .config/vicinae/settings.json
 .local/share/vicinae/extensions
+
+# --- Session / startup
+# uwsm env: session environment (cursor theme, Qt/Electron Wayland, SSH_AUTH_SOCK -> ssh-agent.socket).
+# caffeine-lid-sync: block lid-close suspend while Noctalia's caffeine is on (user service).
+# Package units enabled by setup.sh: vicinae, hyprpolkitagent, ssh-agent.socket, caffeine-lid-sync.
+.config/uwsm/env
+.config/systemd/user/caffeine-lid-sync.service
+.local/bin/caffeine-lid-sync
 
 # --- VSCodium: user settings/tasks, launch flags (keyring), tsgo extension updater.
 # Extensions are listed in packages/vscodium-extensions.txt (exported by sync.sh).
