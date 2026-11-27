@@ -56,6 +56,10 @@ ttf-ibm-plex          # IBM Plex Mono
 ttc-iosevka           # Iosevka (editor.fontFamily); Greybeard (terminal) is in the dotfiles fonts
 font-manager          # GTK app to install/preview/remove fonts (~/.local/share/fonts)
 
+# Disks / storage
+gparted               # partition editor
+baobab                # disk usage analyser
+
 # Networking
 tailscale             # tailscaled system unit, enabled by setup.sh (`sudo tailscale up` to log in)
 
