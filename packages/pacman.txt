@@ -54,6 +54,7 @@ wl-clipboard
 vscodium
 ttf-ibm-plex          # IBM Plex Mono
 ttc-iosevka           # Iosevka (editor.fontFamily); Greybeard (terminal) is in the dotfiles fonts
+font-manager          # GTK app to install/preview/remove fonts (~/.local/share/fonts)
 
 # AI coding agent (stable). The beta comes from npm as `opencode-beta`, see setup.sh.
 opencode
