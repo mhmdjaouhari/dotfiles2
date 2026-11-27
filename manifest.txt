@@ -1,0 +1,18 @@
+# Paths (relative to $HOME) tracked in this repo.
+# sync.sh copies them $HOME -> ./home, install.sh copies ./home -> $HOME.
+# Directories are mirrored recursively. Personal data is scrubbed in sync.sh (scrub()).
+
+# --- Hyprland (Lua config, HyprMod + Noctalia-generated includes, hypridle, portal)
+.config/hypr
+
+# --- Noctalia shell
+# config.toml   = hand-written config
+# settings.toml = everything changed from the GUI (wallpaper, dock, font, panels, nightlight...)
+.config/noctalia/config.toml
+.local/state/noctalia/settings.toml
+
+# --- Wallpapers referenced by Noctalia settings
+Pictures/bg
+
+# --- Fonts (Aktiv Grotesk = Noctalia shell font)
+.local/share/fonts/Dalton Maag Limited

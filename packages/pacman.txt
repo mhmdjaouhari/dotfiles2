@@ -1,0 +1,43 @@
+# Installed with: sudo pacman -S --needed
+# (Hyprland + Noctalia themselves come with the default CachyOS Hyprland install.)
+
+# Needed by the configs in this repo
+noctalia
+hypridle
+xdg-desktop-portal-hyprland
+xorg-xhost
+satty               # screenshot/clipboard editor (noctalia config.toml)
+nautilus            # FILE_MANAGER in hypr/config/variables.lua
+gnome-text-editor   # EDITOR
+gnome-calculator    # CALCULATOR
+brave-bin           # BROWSER
+rsync
+uv                  # installs hyprmod
+
+# Shell: zsh instead of fish
+zsh
+cachyos-zsh-config
+oh-my-zsh-git
+zsh-theme-powerlevel10k
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-completions
+zsh-history-substring-search
+
+# Terminals (alacritty is TERMINAL in variables.lua)
+alacritty
+ghostty
+
+# Dev / editor (LazyVim requirements)
+git
+base-devel
+neovim
+lazygit
+ripgrep
+fd
+fzf
+unzip
+nodejs
+npm
+tree-sitter-cli
+wl-clipboard

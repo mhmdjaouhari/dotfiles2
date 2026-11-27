@@ -1,0 +1,3 @@
+# Installed with: yay -S --needed (or paru)
+vicinae-bin         # launcher (noctalia launcher widget action)
+uw-ttyp0-font       # terminal font (alacritty / ghostty)
