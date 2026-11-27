@@ -3,3 +3,5 @@
 /* Ask the compositor to blur behind GTK4 windows (ext-background-effect).
    GTK 4.24 registers an empty blur region otherwise, which makes Hyprland skip blur. */
 window { backdrop-filter: blur(10px); }
+
+

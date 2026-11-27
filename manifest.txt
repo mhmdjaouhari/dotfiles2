@@ -58,3 +58,11 @@ Pictures/bg
 # everything else in that folder is generated or machine-local.
 .config/opencode/opencode.jsonc
 .config/opencode/cli.json
+
+# --- Zed (zeditor): user settings, keymap, tasks.
+# Extensions live in settings.json's auto_install_extensions (Zed installs them on launch).
+# The wasm files under ~/.local/share/zed/extensions are not tracked; settings_backup.json,
+# settings.json.bak.* and settings.with-extensions.json are machine-local.
+.config/zed/settings.json
+.config/zed/keymap.json
+.config/zed/tasks.json

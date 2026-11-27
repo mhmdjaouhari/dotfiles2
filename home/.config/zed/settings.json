@@ -1,0 +1,456 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  // Extensions Zed installs on launch (UI-installed otherwise). Kept here so a new
+  // machine gets them; sync.sh also mirrors this list to packages/zed-extensions.txt.
+  "auto_install_extensions": {
+    "astro": true, "biome": true, "html": true, "java": true, "oxc": true, "sql": true, "templ": true,
+    "catppuccin-blur": true, "gentle-dark": true, "github-theme": true, "nightfox": true,
+    "oceanic-next": true, "one-dark-darkened": true, "tokyo-night": true, "ultimate-dark-neo": true,
+    "catppuccin-icons": true, "chawyehsu-vscode-icons": true, "fantasticons-icons-theme": true,
+    "jetbrains-new-ui-icons": true
+  },
+  // Use biome for formatting + organize-imports on save (matches repo biome.json / .vscode),
+  // instead of Zed's bundled prettier.
+  "cli_default_open_behavior": "existing_window",
+  "agent_ui_font_size": 16.0,
+  "agent_buffer_font_size": 16.0,
+  "format_on_save": "on",
+  "languages": {
+    "JavaScript": {
+      "prettier": { "allowed": false },
+      "language_servers": [
+        "vtsls",
+        "!tsgo",
+        "!typescript-language-server",
+        "!typescript-ls",
+        "!eslint",
+        "...",
+      ],
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.biome"
+        },
+        {
+          "code_action": "source.fixAll.biome"
+        },
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+    },
+    "TypeScript": {
+      "prettier": { "allowed": false },
+      "language_servers": [
+        "vtsls",
+        "!tsgo",
+        "!typescript-language-server",
+        "!typescript-ls",
+        "!eslint",
+        "...",
+      ],
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.biome"
+        },
+        {
+          "code_action": "source.fixAll.biome"
+        },
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+    },
+    "TSX": {
+      "prettier": { "allowed": false },
+      "language_servers": [
+        "vtsls",
+        "!tsgo",
+        "!typescript-language-server",
+        "!eslint",
+        "...",
+      ],
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.biome"
+        },
+        {
+          "code_action": "source.fixAll.biome"
+        },
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+    },
+    "JSON": {
+      "formatter": { "language_server": { "name": "biome" } },
+    },
+    "JSONC": {
+      "formatter": { "language_server": { "name": "biome" } },
+    },
+    "CSS": {
+      "formatter": { "language_server": { "name": "biome" } },
+    },
+    "Astro": {
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.biome"
+        },
+        {
+          "code_action": "source.fixAll.biome"
+        },
+        {
+          "language_server": {
+            "name": "biome"
+          }
+        }
+      ],
+    }
+  },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/node_modules",
+    "**/.turbo",
+    "**/dist",
+    "**/.next",
+    "**/.output",
+    "**/.tanstack",
+    "**/.claude",
+    "**/routeTree.gen.ts",
+  ],
+  "lsp": {
+    "vtsls": {
+      "binary": {
+        "path": "node_modules/.bin/tsc",
+        "arguments": ["--lsp", "--stdio"]
+      },
+      "settings": {
+        // Filter & bound the completion list server-side instead of dumping
+        // the full (huge) list to Zed to fuzzy-filter on every keystroke.
+        "vtsls": {
+          "experimental": {
+            "completion": {
+              "enableServerSideFuzzyMatch": true,
+              "entriesLimit": 1000,
+            },
+          },
+        },
+        "typescript": {
+          "preferences": {
+            // Stop scanning all deps' package.json for auto-imports each request.
+            // Switch to "auto" if you miss auto-imports for not-yet-used packages.
+            "includePackageJsonAutoImports": "off",
+            "importModuleSpecifier": "non-relative",
+          },
+          "tsserver": {
+            "maxTsServerMemory": 3072,
+          },
+        },
+        "javascript": {
+          "preferences": {
+            "includePackageJsonAutoImports": "off",
+          },
+        },
+      },
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "includeLanguages": {
+          "astro": "html"
+        },
+        // Treat string args of these functions as Tailwind classes. Covers cva()
+        // (incl. the nested `variants` object), cn() (381 uses), clsx(), twMerge(), etc.
+        "classFunctions": ["cn", "cva", "clsx", "cx", "tv", "twMerge", "twJoin", "tw"],
+        "experimental": {
+          // Heuristic for STANDALONE class maps that have no cva/cn wrapper, e.g.
+          // `export const eventBaseChipVariants = { color: { blue: "..." } }` in
+          // calendar/event/base.ts. Matches a top-level (column-0) object named
+          // *Variants / *Classes / *Styles and completes the class string after each `key:`.
+          // Note: only matches non-indented top-level objects; remove if it ever
+          // flags non-class strings as unknown classes.
+          "classRegex": [
+            ["(?:Variants|Classes|Styles)\\s*=\\s*\\{([\\s\\S]*?)\\n\\}", ":\\s*[\"'`]([^\"'`]+)[\"'`]"],
+            "class=\"([^\"]*)\"",
+            "class='([^']*)'",
+            "class:list=\"{([^}]*)}\"",
+            "class:list='{([^}]*)}'"
+          ],
+          // "configFile": {
+          //   "packages/ui/src/styles/globals.css": "packages/ui/**",
+          //   "apps/typist/src/styles/app.css": "apps/typist/**"
+          // }
+        },
+      },
+    }
+  },
+  "completions": {
+    // Only fall back to buffer-word completions when the LSP returns nothing.
+    "words": "fallback",
+    "lsp": true,
+  },
+  "inlay_hints": {
+    "show_background": true,
+    "toggle_on_modifiers_press": {
+      "control": true,
+      "alt": true,
+    },
+  },
+  "scrollbar": {
+    "show": "auto",
+    "diagnostics": "all",
+    "git_diff": true,
+    "search_results": true,
+    "selected_text": true,
+    "selected_symbol": true,
+  },
+  "restore_on_startup": "last_session",
+  "proxy": "",
+  "calls": {
+    "mute_on_join": true,
+  },
+  "git": {
+    "blame": {
+      "show_avatar": true,
+    },
+    "inline_blame": {
+      "show_commit_summary": true,
+      "min_column": 90,
+      "padding": 10,
+    },
+  },
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false,
+      "show_go_models": true,
+      "show_free_models": false
+    }
+  },
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "default_model": {
+      "provider": "opencode",
+      "model": "go/deepseek-v4-flash",
+      "enable_thinking": true,
+      "effort": "max"
+    },
+    "notify_when_agent_waiting": "never",
+    "thinking_display": "preview",
+    "dock": "right",
+    "max_content_width": 640.0,
+    "limit_content_width": true,
+    "default_height": 320.0,
+    "default_width": 320.0,
+    "button": true,
+    "favorite_models": [
+      {
+        "provider": "deepseek",
+        "model": "deepseek/deepseek-flash"
+      },
+      {
+        "model":"opencode-go/deepseek-v4-pro",
+        "provider":"opencode"
+      },
+      {
+        "model":"opencode-go/glm-5.2",
+        "provider":"opencode"
+      },
+      {
+        "model":"opencode-go/kimi-k3",
+        "provider":"opencode"
+      },
+      {
+        "model":"opencode-go/grok-4.5",
+        "provider":"opencode"
+      }
+    ],
+    "model_parameters": [],
+    "commit_message_model": {
+      "provider": "deepseek",
+      "model": "deepseek/deepseek-flash",
+      "enable_thinking": false,
+    }
+  },
+  "debugger": {
+    "dock": "right",
+  },
+  "zoomed_padding": true,
+  "active_pane_modifiers": {
+    "border_size": 0.0,
+    "inactive_opacity": 1.0,
+  },
+  "window_decorations": "client",
+  "use_system_window_tabs": false,
+  "focus_follows_mouse": {
+    "enabled": false,
+  },
+  "centered_layout": {
+    "right_padding": 0.2,
+    "left_padding": 0.2,
+  },
+  "bottom_dock_layout": "contained",
+  "preview_tabs": {
+    "enable_keep_preview_on_code_navigation": false,
+    "enable_preview_file_from_code_navigation": true,
+    "enable_preview_multibuffer_from_code_navigation": false,
+    "enable_preview_from_multibuffer": true,
+    "enable_preview_from_file_finder": false,
+    "enable_preview_from_project_panel": true,
+    "enabled": true,
+  },
+  "tabs": {
+    "show_close_button": "always",
+    "activate_on_close": "history",
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true,
+  },
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show_tab_bar_buttons": true,
+    "show_nav_history_buttons": true,
+    "show": true,
+  },
+  "status_bar": {
+    "show_active_file": false,
+    "cursor_position_button": true,
+    "active_language_button": true,
+  },
+  "buffer_font_weight": 400.0,
+  "terminal": {
+    "cursor_shape": "bar",
+    "show_count_badge": true,
+    "font_size": 14.0,
+    "font_weight": 400.0,
+    "font_family": "Greybeard 14px",
+  },
+  "text_rendering_mode": "subpixel",
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "effort": "medium",
+        "fast": false,
+        "mode": "auto",
+        "model": "opus[1m]",
+      },
+      "type": "registry",
+    },
+    "opencode": {
+      "default_config_options": {
+        "effort": "max",
+        "mode": "build",
+        "model": "opencode-go/glm-5.3-flash",
+      },
+      "type": "registry",
+      "favorite_config_option_values": {
+        "model": [
+          "opencode-go/deepseek-v4-pro",
+          "opencode-go/kimi-k2.7-code",
+          "opencode-go/glm-5.3-flash",
+          "opencode-go/gpt-5.6-luna",
+          "opencode/gpt-5.6-sol",
+          "opencode/muse-spark-1.3",
+          "opencode/gpt-6-astra"
+        ],
+      },
+    },
+  },
+  "mouse_wheel_zoom": true,
+  "outline_panel": {
+    "folder_indicator": "icon",
+    "auto_fold_dirs": true,
+    "git_status": true,
+    "file_icons": true,
+    "default_width": 160.0,
+    "indent_size": 6.0,
+    "dock": "left",
+  },
+  "git_panel": {
+    "folder_indicator": "icon",
+    "sort_by": "path",
+    "group_by": "status",
+    "commit_title_max_length": 72,
+    "show_count_badge": true,
+    "file_icons": false,
+    "tree_view": false,
+    "collapse_untracked_diff": false,
+    "default_width": 240.0,
+    "status_style": "icon",
+    "dock": "left",
+  },
+  "project_panel": {
+    "folder_indicator": "icon",
+    "hide_hidden": false,
+    "hide_root": false,
+    "drag_and_drop": true,
+    "indent_guides": {
+      "show": "always",
+    },
+    "sticky_scroll": true,
+    "git_status_indicator": true,
+    "diagnostic_badges": true,
+    "scrollbar": {
+      "horizontal_scroll": true,
+      "show": "auto",
+    },
+    "starts_open": true,
+    "auto_fold_dirs": true,
+    "bold_folder_labels": false,
+    "auto_reveal_entries": true,
+    "git_status": true,
+    "file_icons": true,
+    "default_width": 180.0,
+    "button": true,
+    "indent_size": 6.0,
+    "entry_spacing": "standard",
+    "dock": "left",
+  },
+  "title_bar": {
+    "show_user_picture": true,
+    "show_user_menu": true,
+    "show_sign_in": true,
+    "show_onboarding_banner": true,
+    "show_project_items": true,
+    "show_branch_status_icon": false,
+    "show_branch_name": true,
+    "button_layout": "close:minimize,maximize",
+    "show_menus": false,
+  },
+  "buffer_line_height": "standard",
+  "ui_font_weight": 400.0,
+  "ui_font_family": "Aktiv Grotesk",
+  "buffer_font_family": "Iosevka",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "JetBrains New UI Icons (Dark)",
+    "dark": "Catppuccin Mocha",
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "dark",
+    "light": "Tokyo Night Storm",
+    "dark": "Tokyo Night",
+  },
+  "node": {
+    "path": "@HOME@/.config/nvm/versions/node/v24.12.0/bin/node",
+    "npm_path": "@HOME@/.config/nvm/versions/node/v24.12.0/bin/npm"
+  }
+}

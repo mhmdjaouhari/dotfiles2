@@ -38,6 +38,7 @@ To track more files, add their `$HOME`-relative path to `manifest.txt` and run `
 - `~/.local/bin/update-tsgo-ext`: installs/updates the TypeScript 7 native preview (tsgo) from the VS Marketplace, repackaged so VSCodium keeps it; also a VSCodium task
 - Startup: `~/.config/uwsm/env` (session env), `caffeine-lid-sync` user service + script; `setup.sh` enables `vicinae`, `hyprpolkitagent`, `ssh-agent.socket`, `caffeine-lid-sync` (KDE Connect starts from its package autostart). Noctalia + hypridle start from `hypr/config/autostart.lua`
 - `~/.config/opencode/{opencode.jsonc,cli.json}`: opencode config, shared by `opencode` (pacman, stable) and `opencode-beta` (`@opencode/cli@beta` from npm in `~/.local/share/opencode-beta`; update with `OPENCODE_BETA_UPDATE=1 ./setup.sh --no-install`)
+- `~/.config/zed`: Zed (`zeditor`) settings, keymap and tasks; extensions are listed in `settings.json` (`auto_install_extensions`, so Zed installs them on launch)
 - Neovim: not tracked; `setup.sh` installs the official LazyVim starter (`git clone https://github.com/LazyVim/starter ~/.config/nvim`)
 
 ## Privacy

@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Kill biome",
+    "command": "killall -9 biome",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "never",
+    "hide": "always"
+  }
+]
