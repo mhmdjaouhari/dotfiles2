@@ -16,6 +16,7 @@ Pictures/bg
 
 # --- Fonts, selected families only (everything else installed locally is ignored).
 # Aktiv Grotesk = Noctalia shell + Qt + GTK font; Greybeard = VSCodium/Zed terminal.
+# Kawkab Mono = Arabic monospace; Unifont = wide Unicode coverage.
 # When adding a family here, add the matching whitelist entry to .gitignore.
 .local/share/fonts/Dalton Maag Limited/OpenType/Aktiv Grotesk
 .local/share/fonts/Dalton Maag Limited/TrueType/Aktiv Grotesk
@@ -23,6 +24,9 @@ Pictures/bg
 .local/share/fonts/Unknown Vendor/TrueType/Greybeard 13px
 .local/share/fonts/Unknown Vendor/TrueType/Greybeard 14px
 .local/share/fonts/Unknown Vendor/TrueType/Greybeard 15px
+.local/share/fonts/Adobe/OpenType/Kawkab Mono
+.local/share/fonts/Unknown Vendor/TrueType/Kawkab Mono
+.local/share/fonts/Unknown Vendor/TrueType/Unifont
 
 # --- Qt 5/6 theming (Aktiv Grotesk 12, matching Vicinae and GTK). Noctalia writes
 # the colors/ subdirectories, so only the config files are tracked.
