@@ -72,7 +72,21 @@ if ! command -v hyprmod >/dev/null && [ ! -x "$HOME/.local/bin/hyprmod" ]; then
     uv tool install git+https://github.com/BlueManCZ/hyprmod.git
 fi
 
-# --- 7. Dotfiles
+# --- 7. opencode beta as `opencode-beta` (stable `opencode` comes from pacman)
+# Installed into its own prefix with the system npm, so nvm version switches don't affect it.
+# It's a native binary; npm only downloads it. Re-run this step to update.
+OC_PREFIX="$HOME/.local/share/opencode-beta"
+if [ ! -x "$HOME/.local/bin/opencode-beta" ] || [ "${OPENCODE_BETA_UPDATE:-0}" = 1 ]; then
+    info "Installing opencode beta (@opencode/cli@beta) as opencode-beta"
+    /usr/bin/npm install -g --prefix "$OC_PREFIX" @opencode/cli@beta
+    mkdir -p "$HOME/.local/bin"
+    # The bin name has changed between betas (opencode2 / opencode); prefix bin is not on PATH.
+    for b in opencode2 opencode; do
+        if [ -e "$OC_PREFIX/bin/$b" ]; then ln -sf "$OC_PREFIX/bin/$b" "$HOME/.local/bin/opencode-beta"; break; fi
+    done
+fi
+
+# --- 8. Dotfiles
 if [ "${1:-}" != "--no-install" ]; then
     "$REPO_DIR/install.sh"
 fi

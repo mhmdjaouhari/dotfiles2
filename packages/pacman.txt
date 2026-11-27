@@ -41,3 +41,6 @@ nodejs
 npm
 tree-sitter-cli
 wl-clipboard
+
+# AI coding agent (stable). The beta comes from npm as `opencode-beta`, see setup.sh.
+opencode
