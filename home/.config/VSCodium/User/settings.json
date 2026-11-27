@@ -1,0 +1,221 @@
+{
+  "window.titleBarStyle": "custom",
+  "editor.minimap.enabled": false,
+  "window.restoreWindows": "all",
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "files.associations": {
+    "config-symlink": "properties",
+    "dunstrc-symlink": "properties",
+    "dunstrc": "properties",
+    "config": "properties",
+    "*.mdx": "mdx"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/node_modules": true,
+    "**/.classpath": true,
+    "**/.project": true,
+    "**/.settings": true,
+    "**/.factorypath": true
+  },
+  "breadcrumbs.enabled": true,
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "blade.format.enable": true,
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "prettier.bracketSameLine": true,
+  "extensions.ignoreRecommendations": false,
+  "multiCommand.commands": [
+    {
+      "command": "multiCommand.rmdSaveCompile",
+      "sequence": [
+        "workbench.action.files.save",
+        {
+          "command": "workbench.action.terminal.sendSequence",
+          "args": { "text": "echo \"require(rmarkdown); render('${file}', output_format = 'all')\" | R --vanilla\u000D" }
+        }
+      ]
+    }
+  ],
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+  },
+  "workbench.colorTheme": "Oceanic Plus",
+  "editor.suggestSelection": "first",
+  "[xml]": {
+    "editor.defaultFormatter": "DotJoshJohnson.xml"
+  },
+  "code-runner.runInTerminal": true,
+  "code-runner.preserveFocus": false,
+  "code-runner.saveFileBeforeRun": true,
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "[sql]": {
+    "editor.defaultFormatter": "bradymholt.pgformatter"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "redhat.telemetry.enabled": false,
+  "workbench.welcomePage.hiddenCategories": ["Setup", "Beginner"],
+  "editor.fontLigatures": false,
+  "aws.telemetry": false,
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "prettier.printWidth": 160,
+  "latex-workshop.latex.autoBuild.run": "never",
+  "settingsSync.ignoredExtensions": [
+    "salesforce.salesforcedx-vscode-apex",
+    "salesforce.salesforcedx-vscode-apex-debugger",
+    "salesforce.salesforcedx-vscode-apex-replay-debugger",
+    "salesforce.salesforcedx-vscode-lightning",
+    "salesforce.salesforcedx-vscode-core",
+    "salesforce.salesforcedx-vscode",
+    "salesforce.salesforce-vscode-slds",
+    "salesforce.salesforcedx-vscode-soql",
+    "salesforce.salesforcedx-vscode-visualforce",
+    "vue.vscode-typescript-vue-plugin",
+    "redhat.java"
+  ],
+  "sql-formatter.uppercase": true,
+  "sql-formatter.dialect": "pl/sql",
+  "sqltools.format": {
+    "linesBetweenQueries": 2,
+    "reservedWordCase": "upper",
+    "language": "pl/sql"
+  },
+  "pgFormatter.noGrouping": true,
+  "javascript.inlayHints.parameterNames.enabled": "literals",
+  "typescript.inlayHints.parameterNames.enabled": "literals",
+  "editor.inlayHints.fontSize": 11,
+  "editor.inlayHints.enabled": "offUnlessPressed",
+  "editor.inlayHints.padding": true,
+  "inlineSQL.dbPort": 5439,
+  "editor.tabSize": 2,
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "bash",
+      "icon": "terminal-bash"
+    },
+    "zsh": {
+      "path": "zsh",
+      "args": ["-l", "-i"]
+    },
+    "fish": {
+      "path": "fish"
+    },
+    "zsh (2)": {
+      "path": "/usr/bin/zsh"
+    }
+  },
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features"
+  },
+  "git.openRepositoryInParentFolders": "never",
+  "react-native-tools.showUserTips": false,
+  "[python]": {
+    "editor.formatOnType": true
+  },
+  "aws.samcli.lambdaTimeout": 91234,
+  "settingsSync.ignoredSettings": [
+    "workbench.colorTheme",
+    "workbench.preferredDarkColorTheme",
+    "workbench.productIconTheme",
+    "editor.fontSize",
+    "editor.fontFamily",
+    "terminal.integrated.fontSize",
+    "typescript.format.semicolons"
+  ],
+  "editor.fontSize": 15,
+  "terminal.integrated.fontSize": 15,
+  "typescript.format.semicolons": "insert",
+  "javascript.format.semicolons": "insert",
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true,
+    "editor.rulers": [
+      80
+    ],
+    "editor.selectionHighlight": false,
+    "editor.suggestSelection": "first",
+    "editor.tabCompletion": "onlySnippets",
+    "editor.wordBasedSuggestions": "off"
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "Vue.volar"
+  },
+  "prisma.showPrismaDataPlatformNotification": false,
+  "gitlens.views.commits.files.layout": "tree",
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.codeActionsOnSave": {},
+  "[shellscript]": {
+    "files.eol": "\n"
+  },
+  "java.autobuild.enabled": false,
+  "extensions.autoUpdate": "off",
+  "sonarlint.focusOnNewCode": true,
+  "gitlens.views.scm.grouped.views": {
+    "commits": false,
+    "branches": false,
+    "remotes": false,
+    "stashes": false,
+    "tags": false,
+    "worktrees": false,
+    "contributors": false,
+    "repositories": false,
+    "searchAndCompare": false,
+    "launchpad": false
+  },
+  "[mdx]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.fontFamily": "'IBM Plex Mono', monospace",
+  "groovyLint.basic.config": "{\"extends\": \"recommended\", \"rules\": {\"UnnecessaryGString\": \"off\"}}",
+  "sonarlint.rules": {
+    "typescript:S3358": {
+      "level": "on"
+    }
+  },
+  "editor.inlineSuggest.enabled": false,
+  "explorer.confirmPasteNative": false,
+  "claudeCode.preferredLocation": "panel",
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://biomejs.dev": true
+  },
+  "js/ts.experimental.useTsgo": true,
+  "biome.suggestInstallingGlobally": false,
+  "js/ts.suggest.includeCompletionsForImportStatements": false,
+  "js/ts.updateImportsOnPaste.enabled": false
+}

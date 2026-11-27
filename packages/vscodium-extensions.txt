@@ -1,0 +1,13 @@
+biomejs.biome
+bradlc.vscode-tailwindcss
+christian-kohler.path-intellisense
+dbaeumer.vscode-eslint
+eamodio.gitlens
+esbenp.prettier-vscode
+golang.go
+marcoms.oceanic-plus
+oxc.oxc-vscode
+prisma.prisma
+starfederation.datastar-vscode
+vitest.explorer
+void-zero.vite-plus-extension-pack

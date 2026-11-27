@@ -91,4 +91,17 @@ if [ "${1:-}" != "--no-install" ]; then
     "$REPO_DIR/install.sh"
 fi
 
+# --- 9. VSCodium extensions (Open VSX) + tsgo (TypeScript 7 native preview, from the VS Marketplace)
+if command -v codium >/dev/null; then
+    installed=$(codium --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
+    while IFS= read -r ext; do
+        grep -qx "${ext,,}" <<<"$installed" && continue
+        info "VSCodium: installing $ext"
+        codium --install-extension "$ext" >/dev/null 2>&1 || warn "VSCodium: could not install $ext"
+    done < <(list "$REPO_DIR/packages/vscodium-extensions.txt")
+    if ! grep -qx 'typescriptteam.vscode-typescript' <<<"$installed"; then
+        "$REPO_DIR/home/.local/bin/update-tsgo-ext" || warn "update-tsgo-ext failed (re-run it later)"
+    fi
+fi
+
 info "Setup complete. Log out and back in for the shell change to apply."

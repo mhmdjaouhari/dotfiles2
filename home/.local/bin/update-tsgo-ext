@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# Update TypeScriptTeam.native-preview in VSCodium from the VS Marketplace
+# (it isn't published on Open VSX, so VSCodium can't auto-update it).
+set -euo pipefail
+
+EXT_ID="TypeScriptTeam.native-preview"
+PLATFORM="linux-x64"
+# Installed under a different ID: Open VSX's control manifest lists the
+# genuine ID as "malicious" (an Open VSX name-squat), which makes VSCodium
+# uninstall it on every start. Renaming only this ID keeps the rest of the
+# blocklist active. The extension never looks up its own ID, so this is safe.
+# The target must be one of the IDs VSCodium's built-in TypeScript extension
+# recognises for "js/ts.experimental.useTsgo" (typescriptteam.vscode-typescript,
+# typescriptteam.vscode-typescript-nightly, typescriptteam.native-preview),
+# otherwise the built-in tsserver keeps running instead of TS 7.
+LOCAL_PUBLISHER="TypeScriptTeam"
+LOCAL_NAME="vscode-typescript"
+LOCAL_ID="${LOCAL_PUBLISHER}.${LOCAL_NAME}"
+# Earlier rename target, removed on install.
+OLD_IDS=("$EXT_ID" "local-typescriptteam.native-preview")
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+echo "Checking Marketplace for latest $EXT_ID ($PLATFORM)..."
+curl -fsS --compressed -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json;api-version=7.2-preview.1' \
+  -o "$TMP/query.json" \
+  https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery \
+  -d "{\"filters\":[{\"criteria\":[{\"filterType\":7,\"value\":\"$EXT_ID\"}]}],\"flags\":147}"
+
+LATEST="$(python3 -I -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+for v in d["results"][0]["extensions"][0]["versions"]:
+    if v.get("targetPlatform") == sys.argv[2]:
+        print(v["version"]); break
+' "$TMP/query.json" "$PLATFORM")"
+
+if [[ -z "$LATEST" ]]; then
+  echo "No $PLATFORM build found on the Marketplace." >&2
+  exit 1
+fi
+
+INSTALLED="$(codium --list-extensions --show-versions 2>/dev/null \
+  | grep -i "^${LOCAL_ID}@" | cut -d@ -f2 || true)"
+
+echo "Installed: ${INSTALLED:-none}   Latest: $LATEST"
+if [[ "${INSTALLED,,}" == "${LATEST,,}" && "${1:-}" != "--force" ]]; then
+  echo "Already up to date (pass --force to reinstall)."
+  exit 0
+fi
+
+echo "Downloading $LATEST..."
+curl -fsSL --compressed -o "$TMP/ext.vsix" \
+  "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${EXT_ID%%.*}/vsextensions/${EXT_ID#*.}/${LATEST}/vspackage?targetPlatform=${PLATFORM}"
+
+echo "Repackaging as $LOCAL_ID..."
+python3 -I - "$TMP/ext.vsix" "$TMP/local.vsix" "$LOCAL_PUBLISHER" "$LOCAL_NAME" <<'PY'
+import json, re, sys, zipfile
+src, dst, pub, name = sys.argv[1:5]
+with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == "extension/package.json":
+            pkg = json.loads(data)
+            pkg["publisher"] = pub
+            pkg["name"] = name
+            data = json.dumps(pkg, indent=2).encode()
+        elif item.filename == "extension.vsixmanifest":
+            data = re.sub(rb'(<Identity\b[^>]*\bPublisher=")[^"]*', rb'\g<1>' + pub.encode(), data, count=1)
+            data = re.sub(rb'(<Identity\b[^>]*\bId=")[^"]*', rb'\g<1>' + name.encode(), data, count=1)
+        elif item.filename.startswith(".signature"):
+            continue  # original signature no longer matches
+        zout.writestr(item, data)
+PY
+
+codium --install-extension "$TMP/local.vsix" --force 2>&1 | grep -v -e DeprecationWarning -e trace-deprecation
+
+# Remove copies under the original ID or the earlier rename target.
+INSTALLED_LIST="$(codium --list-extensions 2>/dev/null || true)"
+for old in "${OLD_IDS[@]}"; do
+  if grep -qix "$old" <<<"$INSTALLED_LIST"; then
+    echo "Removing $old..."
+    codium --uninstall-extension "$old" 2>&1 | grep -v -e DeprecationWarning -e trace-deprecation || true
+  fi
+done
+echo "Done. Run 'Developer: Reload Window' to load the new version."

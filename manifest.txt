@@ -37,6 +37,13 @@ Pictures/bg
 .config/vicinae/settings.json
 .local/share/vicinae/extensions
 
+# --- VSCodium: user settings/tasks, launch flags (keyring), tsgo extension updater.
+# Extensions are listed in packages/vscodium-extensions.txt (exported by sync.sh).
+.config/VSCodium/User/settings.json
+.config/VSCodium/User/tasks.json
+.vscode-oss/argv.json
+.local/bin/update-tsgo-ext
+
 # --- opencode (shared by `opencode` and `opencode-beta`). Only the two user config files;
 # everything else in that folder is generated or machine-local.
 .config/opencode/opencode.jsonc
