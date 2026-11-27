@@ -58,7 +58,7 @@
   "[markdown]": {
     "editor.defaultFormatter": "yzhang.markdown-all-in-one"
   },
-  "workbench.colorTheme": "Oceanic Plus",
+  "workbench.colorTheme": "Tokyo Night",
   "editor.suggestSelection": "first",
   "[xml]": {
     "editor.defaultFormatter": "DotJoshJohnson.xml"
@@ -148,8 +148,7 @@
     "terminal.integrated.fontSize",
     "typescript.format.semicolons"
   ],
-  "editor.fontSize": 15,
-  "terminal.integrated.fontSize": 15,
+  "editor.fontSize": 16,
   "typescript.format.semicolons": "insert",
   "javascript.format.semicolons": "insert",
   "editor.unicodeHighlight.nonBasicASCII": false,
@@ -194,7 +193,7 @@
   "[mdx]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "editor.fontFamily": "'IBM Plex Mono', monospace",
+  "editor.fontFamily": "'Iosevka', monospace",
   "groovyLint.basic.config": "{\"extends\": \"recommended\", \"rules\": {\"UnnecessaryGString\": \"off\"}}",
   "sonarlint.rules": {
     "typescript:S3358": {
@@ -217,5 +216,9 @@
   "js/ts.experimental.useTsgo": true,
   "biome.suggestInstallingGlobally": false,
   "js/ts.suggest.includeCompletionsForImportStatements": false,
-  "js/ts.updateImportsOnPaste.enabled": false
+  "js/ts.updateImportsOnPaste.enabled": false,
+  "editor.letterSpacing": 0.5,
+  "terminal.integrated.fontFamily": "'Greybeard 14px', monospace",
+  "editor.fontWeight": "460",
+  "editor.lineHeight": 1.3
 }

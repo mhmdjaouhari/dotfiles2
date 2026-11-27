@@ -50,6 +50,7 @@ wl-clipboard
 # Editor (extensions: packages/vscodium-extensions.txt) + its font
 vscodium
 ttf-ibm-plex          # IBM Plex Mono (editor.fontFamily)
+ttc-iosevka           # Iosevka (editor.fontFamily)
 
 # AI coding agent (stable). The beta comes from npm as `opencode-beta`, see setup.sh.
 opencode
