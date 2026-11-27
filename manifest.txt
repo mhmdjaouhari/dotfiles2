@@ -35,6 +35,10 @@ Pictures/bg
 .config/gtk-4.0/gtk-dark.css
 .config/gtk-4.0/assets
 
+# --- Default applications (xdg MIME): Brave for http/https/html instead of Firefox.
+# $BROWSER lives in .config/uwsm/env; this file fixes links opened from other apps.
+.config/mimeapps.list
+
 # --- Vicinae launcher: config + installed store extensions (keepassxc, wifi-commander)
 .config/vicinae/settings.json
 .local/share/vicinae/extensions
