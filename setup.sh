@@ -92,6 +92,10 @@ if [ "${1:-}" != "--no-install" ]; then
 fi
 
 # --- 9. Startup: systemd user units (start at next login)
+# tailscaled is a system unit, not a user one.
+if command -v tailscale >/dev/null; then
+    systemctl is-enabled -q tailscaled 2>/dev/null || { info "Enabling tailscaled"; sudo systemctl enable --now tailscaled; }
+fi
 # caffeine-lid-sync.service and gtk4-blur-guard.* come from the dotfiles, the rest from packages.
 systemctl --user daemon-reload
 for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket caffeine-lid-sync.service gtk4-blur-guard.service gtk4-blur-guard.path; do
