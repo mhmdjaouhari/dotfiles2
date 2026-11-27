@@ -1,0 +1,10 @@
+[Unit]
+Description=Rebuild GTK4 user CSS (theme import + blur) after nwg-look changes
+Documentation=file://%h/.local/bin/gtk4-blur-guard
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/gtk4-blur-guard
+
+[Install]
+WantedBy=default.target

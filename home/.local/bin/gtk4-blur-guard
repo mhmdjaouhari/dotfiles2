@@ -1,0 +1,71 @@
+#!/bin/sh
+# Rebuild ~/.config/gtk-4.0/gtk.css after nwg-look applies a GTK theme.
+#
+# nwg-look's "~/.config/gtk-4.0/*" preference (on by default) deletes gtk.css and
+# replaces it with a symlink to the selected theme's gtk-4.0/gtk.css. GTK4 loads
+# that path as *user* CSS (priority 800), which outranks libadwaita's own
+# stylesheet - that is the only reason libadwaita apps (Nautilus, Settings) follow
+# the theme, so the symlink has to keep being honoured. The rewrite is also what
+# silently drops the backdrop-filter rule that asks the compositor to blur.
+#
+# So turn the symlink into an equivalent wrapper that keeps the rule:
+#
+#     @import url("file://<selected theme>/gtk-4.0/gtk.css");
+#     @import url("file://<config>/gtk-4.0/gtk4-user.css");
+#
+# gtk4-user.css holds the hand-written rules and is never regenerated. A regular
+# gtk.css is left alone, so running this twice is a no-op.
+#
+# Triggered by gtk4-blur-guard.path (any change in ~/.config/gtk-4.0) and at login
+# by gtk4-blur-guard.service.
+set -eu
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+dir="$config/gtk-4.0"
+css="$dir/gtk.css"
+user_css="$dir/gtk4-user.css"
+marker="/* managed by gtk4-blur-guard: hand-written rules go to gtk4-user.css */"
+
+# nwg-look does `rm` then `ln -s`; wait for that pair to settle before deciding
+# whether a theme is selected at all.
+if [ ! -e "$css" ] && [ ! -L "$css" ]; then
+    i=0
+    while [ "$i" -lt 20 ] && [ ! -e "$css" ] && [ ! -L "$css" ]; do
+        sleep 0.1
+        i=$((i + 1))
+    done
+fi
+
+# Regular file: either our wrapper or something written by hand. Leave it alone.
+if [ -f "$css" ] && [ ! -L "$css" ]; then
+    exit 0
+fi
+
+# Symlink to the theme (or nothing at all, on a fresh machine): import the theme
+# when it resolves, then the user CSS.
+target=$(readlink -f "$css" 2>/dev/null || true)
+if [ -z "$target" ] || [ ! -f "$target" ]; then
+    target=
+fi
+
+mkdir -p "$dir"
+
+if [ ! -e "$user_css" ]; then
+    cat > "$user_css" <<'EOF'
+/* Hand-written GTK4 rules, imported by the generated gtk.css.
+
+   Ask the compositor to blur behind GTK4 windows (ext-background-effect).
+   GTK 4.24 registers an empty blur region otherwise, which makes Hyprland
+   skip blur. */
+window { backdrop-filter: blur(10px); }
+EOF
+fi
+
+tmp=$(mktemp "$dir/.gtk.css.XXXXXX")
+{
+    printf '%s\n' "$marker"
+    [ -n "$target" ] && printf '@import url("file://%s");\n' "$target"
+    printf '@import url("file://%s");\n' "$user_css"
+} > "$tmp"
+chmod 644 "$tmp"
+mv -f "$tmp" "$css"

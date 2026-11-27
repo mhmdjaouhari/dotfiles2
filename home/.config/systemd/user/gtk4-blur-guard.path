@@ -1,0 +1,11 @@
+[Unit]
+Description=Watch ~/.config/gtk-4.0 for nwg-look's gtk.css rewrites
+
+[Path]
+# Not the file itself: nwg-look deletes it and creates a symlink, and watching
+# the directory also catches the re-created entry (and settings.ini writes).
+PathChanged=%h/.config/gtk-4.0
+Unit=gtk4-blur-guard.service
+
+[Install]
+WantedBy=default.target

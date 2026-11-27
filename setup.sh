@@ -92,15 +92,17 @@ if [ "${1:-}" != "--no-install" ]; then
 fi
 
 # --- 9. Startup: systemd user units (start at next login)
-# caffeine-lid-sync.service comes from the dotfiles, the rest from packages.
+# caffeine-lid-sync.service and gtk4-blur-guard.* come from the dotfiles, the rest from packages.
 systemctl --user daemon-reload
-for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket caffeine-lid-sync.service; do
+for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket caffeine-lid-sync.service gtk4-blur-guard.service gtk4-blur-guard.path; do
     if systemctl --user cat "$unit" >/dev/null 2>&1; then
         systemctl --user is-enabled -q "$unit" 2>/dev/null || { info "Enabling $unit"; systemctl --user enable "$unit"; }
     else
         warn "$unit not found (package or dotfiles missing?), not enabled"
     fi
 done
+# The .path unit only fires on later changes; run the guard once now.
+systemctl --user start gtk4-blur-guard.service 2>/dev/null || warn "gtk4-blur-guard failed to run"
 
 # --- 10. VSCodium extensions (Open VSX) + tsgo (TypeScript 7 native preview, from the VS Marketplace)
 if command -v codium >/dev/null; then
