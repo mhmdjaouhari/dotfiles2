@@ -26,6 +26,13 @@ css="$dir/gtk.css"
 user_css="$dir/gtk4-user.css"
 marker="/* managed by gtk4-blur-guard: hand-written rules go to gtk4-user.css */"
 
+# The path unit can fire more than once per nwg-look apply; serialise runs so two
+# of them cannot read a half-replaced gtk.css.
+if command -v flock >/dev/null 2>&1; then
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/gtk4-blur-guard.lock"
+    flock 9
+fi
+
 # nwg-look does `rm` then `ln -s`; wait for that pair to settle before deciding
 # whether a theme is selected at all.
 if [ ! -e "$css" ] && [ ! -L "$css" ]; then
@@ -44,7 +51,8 @@ fi
 # Symlink to the theme (or nothing at all, on a fresh machine): import the theme
 # when it resolves, then the user CSS.
 target=$(readlink -f "$css" 2>/dev/null || true)
-if [ -z "$target" ] || [ ! -f "$target" ]; then
+if [ -z "$target" ] || [ ! -f "$target" ] || [ "$target" = "$css" ] ||
+   grep -qF "$marker" "$target" 2>/dev/null; then
     target=
 fi
 
