@@ -60,6 +60,9 @@ font-manager          # GTK app to install/preview/remove fonts (~/.local/share/
 gparted               # partition editor
 baobab                # disk usage analyser
 
+# Password manager
+keepassxc
+
 # Networking
 tailscale             # tailscaled system unit, enabled by setup.sh (`sudo tailscale up` to log in)
 
