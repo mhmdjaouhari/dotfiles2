@@ -12,6 +12,11 @@ gnome-text-editor   # EDITOR
 gnome-calculator    # CALCULATOR
 brave-bin           # BROWSER
 rsync
+
+# Theming referenced by gtk-4.0/settings.ini and vicinae
+adw-gtk-theme
+breeze-icons
+bibata-cursor-theme   # Bibata-Modern-Ice
 uv                  # installs hyprmod
 
 # Shell: zsh instead of fish

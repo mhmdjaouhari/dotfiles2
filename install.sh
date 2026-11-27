@@ -31,8 +31,10 @@ while IFS= read -r entry; do
     [ -e "$src" ] || { warn "not in repo, skipped: $entry"; continue; }
 
     # Files that differ from (or don't exist on) this machine.
-    if [ -d "$src" ]; then
+    if [ -d "$src" ] && [ ! -L "$src" ]; then  # symlinks are copied as links
         changed=$(rsync -ai --dry-run --checksum "$src/" "$dst/" | grep -E '^[<>c]f' | cut -c13- || true)
+    elif [ -L "$src" ]; then
+        changed=$( [ "$(readlink "$src")" = "$(readlink "$dst" 2>/dev/null)" ] || echo "$(basename "$entry") -> $(readlink "$src")" )
     else
         changed=$( [ -e "$dst" ] && cmp -s "$src" "$dst" || echo "$(basename "$entry")" )
     fi

@@ -32,7 +32,7 @@ replace_in_text_files() {
 copy_entry() {
     local src=$1 dst=$2; shift 2
     mkdir -p "$(dirname "$dst")"
-    if [ -d "$src" ]; then
+    if [ -d "$src" ] && [ ! -L "$src" ]; then  # symlinks are copied as links
         rsync -a "${EXCLUDES[@]}" "$@" "$src/" "$dst/"
     else
         rsync -a "$@" "$src" "$dst"
