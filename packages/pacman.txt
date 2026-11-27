@@ -12,7 +12,7 @@ gnome-text-editor   # EDITOR
 gnome-calculator    # CALCULATOR
 brave-bin           # BROWSER
 rsync
-hyprpolkitagent       # user service, enabled by setup.sh
+hyprpolkitagent       # user service, enabled by setup.sh and started from hypr/config/autostart.lua
 openssh               # ssh-agent.socket, enabled by setup.sh
 kdeconnect            # daemon starts via its own /etc/xdg/autostart entry
 
