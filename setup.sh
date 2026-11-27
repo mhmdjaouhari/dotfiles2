@@ -2,7 +2,7 @@
 # Fresh-machine bootstrap for a default CachyOS + Hyprland (Noctalia) install.
 # Safe to re-run: every step skips what is already done.
 #
-#   ./setup.sh               packages + zsh + LazyVim + HyprMod, then install.sh
+#   ./setup.sh               packages + zsh + nvm + LazyVim + HyprMod, then install.sh
 #   ./setup.sh --no-install  everything except copying the dotfiles
 set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -40,28 +40,39 @@ if [ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
     info "Setting zsh as login shell"
     chsh -s /usr/bin/zsh
 fi
-if [ ! -f "$HOME/.zshrc" ]; then
-    # cachyos-zsh-config ships oh-my-zsh + p10k + plugins.
-    info "Creating ~/.zshrc from cachyos-zsh-config"
-    echo 'source /usr/share/cachyos-zsh-config/cachyos-config.zsh' > "$HOME/.zshrc"
+# (~/.zshrc and ~/.p10k.zsh themselves come from the dotfiles, step 7.)
+
+# --- 4. nvm (~/.zshrc loads it from ~/.config/nvm)
+export NVM_DIR="$HOME/.config/nvm"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+    info "Installing nvm into $NVM_DIR"
+    git clone --quiet https://github.com/nvm-sh/nvm.git "$NVM_DIR"
+    git -C "$NVM_DIR" -c advice.detachedHead=false checkout --quiet v0.40.7
+    (set +u; . "$NVM_DIR/nvm.sh" && nvm install --lts)
 fi
 
-# --- 4. LazyVim
-if [ ! -e "$HOME/.config/nvim" ]; then
-    info "Installing LazyVim starter"
-    git clone --depth 1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
-    rm -rf "$HOME/.config/nvim/.git"
+# --- 5. LazyVim (https://www.lazyvim.org/installation)
+if grep -rqs "LazyVim/LazyVim" "$HOME/.config/nvim"; then
+    info "LazyVim already installed"
 else
-    info "~/.config/nvim exists, leaving it alone"
+    if [ -e "$HOME/.config/nvim" ]; then
+        warn "Existing non-LazyVim nvim config: moving to *.bak"
+        for d in .config/nvim .local/share/nvim .local/state/nvim .cache/nvim; do
+            if [ -e "$HOME/$d" ]; then mv "$HOME/$d" "$HOME/$d.bak.$(date +%s)"; fi
+        done
+    fi
+    info "Installing LazyVim starter"
+    git clone https://github.com/LazyVim/starter "$HOME/.config/nvim"
+    rm -rf "$HOME/.config/nvim/.git"
 fi
 
-# --- 5. HyprMod (GUI that writes ~/.config/hypr/hyprland-gui.lua)
+# --- 6. HyprMod (GUI that writes ~/.config/hypr/hyprland-gui.lua)
 if ! command -v hyprmod >/dev/null && [ ! -x "$HOME/.local/bin/hyprmod" ]; then
     info "Installing HyprMod"
     uv tool install git+https://github.com/BlueManCZ/hyprmod.git
 fi
 
-# --- 6. Dotfiles
+# --- 7. Dotfiles
 if [ "${1:-}" != "--no-install" ]; then
     "$REPO_DIR/install.sh"
 fi
