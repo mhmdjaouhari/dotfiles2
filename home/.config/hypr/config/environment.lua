@@ -2,7 +2,8 @@
 -- if you use UWSM, define your variables in ~/.config/uwsm/env
 -- if you don't use UWSM, define your variables here (e.g. hl.env("QT_QPA_PLATFORM", "wayland"))
 
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+-- Qt5 loads qt5ct, Qt6 loads qt6ct (qt6ct also registers the "qt5ct" key).
+hl.env("QT_QPA_PLATFORMTHEME", "qt5ct:qt6ct")
 
 -- if you have an NVIDIA GPU uncomment the following lines:
 

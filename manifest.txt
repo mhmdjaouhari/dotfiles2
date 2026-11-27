@@ -19,6 +19,11 @@ Pictures/bg
 # Greybeard 12-15px (VSCodium terminal), Allo, Geist (installed via Font Manager)
 .local/share/fonts/Unknown Vendor
 
+# --- Qt 5/6 theming (Aktiv Grotesk 12, matching Vicinae and GTK). Noctalia writes
+# the colors/ subdirectories, so only the config files are tracked.
+.config/qt5ct/qt5ct.conf
+.config/qt6ct/qt6ct.conf
+
 # --- Shell: zsh (cachyos-zsh-config + powerlevel10k)
 .zshrc
 .p10k.zsh

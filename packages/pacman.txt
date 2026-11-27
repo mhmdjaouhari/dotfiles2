@@ -20,6 +20,8 @@ kdeconnect            # daemon starts via its own /etc/xdg/autostart entry
 adw-gtk-theme
 breeze-icons
 bibata-cursor-theme   # Bibata-Modern-Ice
+qt5ct                 # Qt5 apps (qt6ct for Qt6; both share the Aktiv Grotesk font)
+qt6ct
 uv                  # installs hyprmod
 
 # Shell: zsh instead of fish
