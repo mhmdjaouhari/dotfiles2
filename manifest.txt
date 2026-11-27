@@ -58,11 +58,8 @@ Pictures/bg
 
 # --- Session / startup
 # uwsm env: session environment (cursor theme, Qt/Electron Wayland, SSH_AUTH_SOCK -> ssh-agent.socket).
-# caffeine-lid-sync: block lid-close suspend while Noctalia's caffeine is on (user service).
-# Package units enabled by setup.sh: vicinae, hyprpolkitagent, ssh-agent.socket, caffeine-lid-sync.
+# Package units enabled by setup.sh: vicinae, hyprpolkitagent, ssh-agent.socket.
 .config/uwsm/env
-.config/systemd/user/caffeine-lid-sync.service
-.local/bin/caffeine-lid-sync
 
 # --- VSCodium: user settings/tasks, launch flags (keyring), tsgo extension updater.
 # Extensions are listed in packages/vscodium-extensions.txt (exported by sync.sh).

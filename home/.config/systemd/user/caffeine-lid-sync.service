@@ -1,9 +1,0 @@
-[Unit]
-Description=Block lid-close suspend while Noctalia caffeine is on
-
-[Service]
-ExecStart=%h/.local/bin/caffeine-lid-sync
-Restart=always
-
-[Install]
-WantedBy=default.target
