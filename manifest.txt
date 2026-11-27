@@ -54,10 +54,12 @@ Pictures/bg
 .vscode-oss/argv.json
 .local/bin/update-tsgo-ext
 
-# --- opencode (shared by `opencode` and `opencode-beta`). Only the two user config files;
-# everything else in that folder is generated or machine-local.
+# --- opencode (shared by `opencode` and `opencode-beta`). The two user config files
+# plus the secret-guard plugin (policy.ts + tests); everything else in that folder is
+# generated or machine-local.
 .config/opencode/opencode.jsonc
 .config/opencode/cli.json
+.config/opencode/plugins
 
 # --- Zed (zeditor): user settings, keymap, tasks.
 # Extensions live in settings.json's auto_install_extensions (Zed installs them on launch).
