@@ -166,4 +166,4 @@ transition_duration = 100.0
 
 [location]
 auto_locate = false     # resolve coordinates from your IP address when true
-address = "Toronto, ON" # geocoded when auto_locate = false and non-empty
+address = "Tangier, MA" # geocoded when auto_locate = false and non-empty
