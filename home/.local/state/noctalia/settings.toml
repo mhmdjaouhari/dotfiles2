@@ -11,11 +11,13 @@ end = [
     "spacer_1",
     "tray",
     "notifications",
+    "bar",
     "status_2",
     "status",
     "network",
     "volume",
     "session",
+    "lid-guard",
 ]
 radius = 0
 radius_bottom_left = 0
@@ -122,8 +124,18 @@ scale = 1.1000000089406967
 manager_placement = "attached"
 manager_position = "auto"
 
+[plugin_settings."ycf/mawaqit"]
+city = "Tangier"
+country = "MA"
+method = "21"
+
 [plugins]
-enabled = ["davemhammer/tailscale", "icefish/phone-operate", "8bury/lid-guard"]
+enabled = [
+    "davemhammer/tailscale",
+    "8bury/lid-guard",
+    "ycf/mawaqit",
+    "icefish/phone-operate",
+]
 
 [shell]
 font_family = "Aktiv Grotesk"
@@ -165,11 +177,35 @@ path = "@HOME@/Pictures/bg/171f1e2486ae5882065e7900aaa88446 (1).jpg"
 [wallpaper.monitors.eDP-1]
 path = "@HOME@/Pictures/bg/171f1e2486ae5882065e7900aaa88446 (1).jpg"
 
+[widget.bar]
+activeColor = "secondary"
+capsule = true
+capsule_fill = "primary_container"
+capsule_opacity = 0.5
+capsule_padding = 12
+capsule_radius = "auto"
+font_family = "Bogart Arabic"
+iconColor = "tertiary"
+type = "ycf/mawaqit:bar"
+
 [widget.launcher.actions]
 left = "exec vicinae open"
 
+[widget.lid-guard]
+type = "8bury/lid-guard:lid-guard"
+
 [widget.status]
+capsule = true
+capsule_fill = "primary_container"
+capsule_foreground = "primary"
+capsule_padding = 10
+flag_problem = true
 type = "davemhammer/tailscale:status"
 
 [widget.status_2]
+capsule = true
+capsule_fill = "primary_container"
+capsule_opacity = 0.6
+capsule_padding = 10
+font_scale = 1.2
 type = "icefish/phone-operate:status"
