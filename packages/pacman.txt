@@ -10,6 +10,7 @@ satty               # screenshot/clipboard editor (noctalia config.toml)
 nautilus            # FILE_MANAGER in hypr/config/variables.lua
 gnome-text-editor   # EDITOR
 gnome-calculator    # CALCULATOR
+mpv                 # media player (windowrules.lua opacity rule)
 brave-bin           # BROWSER
 rsync
 hyprpolkitagent       # user service, enabled by setup.sh and started from hypr/config/autostart.lua
