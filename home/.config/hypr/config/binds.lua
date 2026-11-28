@@ -115,6 +115,11 @@ hl.bind(mainMod .. " + P",     hl.dsp.exec_cmd("hyprpicker -a -n"))
 hl.bind("Print",               hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
 
+-- Screen Recording (wf-recorder) — asks for audio source; press again to stop
+local recScript = "~/.config/hypr/scripts/record.sh"
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(recScript .. " region"))
+hl.bind(mainMod .. " + ALT + R",   hl.dsp.exec_cmd(recScript .. " screen"))
+
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
 

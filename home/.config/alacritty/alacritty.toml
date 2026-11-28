@@ -24,6 +24,8 @@ history = 10000
 multiplier = 3
 
 [font]
+# Alacritty has no fallback-font list; "Kawkab Mono" is registered as a
+# fallback for this family via ~/.config/fontconfig/conf.d/50-kawkab-mono-fallback.conf
 normal = { family = "Ttyp0 OTB", style = "Regular" }
 bold = { family = "Ttyp0 OTB", style = "Regular" }
 italic = { family = "Ttyp0 OTB", style = "Regular" }

@@ -29,6 +29,10 @@
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
 font-family = UW Ttyp0
+# Fallback fonts (used when a glyph is missing from the primary font).
+# "Kawkab Mono Fit" is Kawkab Mono re-scaled so its advance is one Ttyp0 cell
+# (built with ~/.local/bin/kawkab-fit-font).
+font-family = Kawkab Mono Fit
 font-size = 13
 adjust-cell-height = 10%
 # window-padding-x = 2
