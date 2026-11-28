@@ -97,8 +97,10 @@ if command -v tailscale >/dev/null; then
     systemctl is-enabled -q tailscaled 2>/dev/null || { info "Enabling tailscaled"; sudo systemctl enable --now tailscaled; }
 fi
 # gtk4-blur-guard.* comes from the dotfiles, the rest from packages.
+# app-com.mitchellh.ghostty.service keeps one Ghostty instance running so Super+Return
+# (`ghostty +new-window` in hypr/config/binds.lua) opens windows instantly.
 systemctl --user daemon-reload
-for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket gtk4-blur-guard.service gtk4-blur-guard.path; do
+for unit in vicinae.service hyprpolkitagent.service ssh-agent.socket gtk4-blur-guard.service gtk4-blur-guard.path app-com.mitchellh.ghostty.service; do
     if systemctl --user cat "$unit" >/dev/null 2>&1; then
         systemctl --user is-enabled -q "$unit" 2>/dev/null || { info "Enabling $unit"; systemctl --user enable "$unit"; }
     else
