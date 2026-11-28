@@ -5,9 +5,9 @@ ui_scale = 1.0000000074505806
 
 [bar.default]
 background_opacity = 0.17999999597668648
+center = ["media", "workspaces", "spacer_1", "active_window"]
 concave_edge_corners = false
 end = [
-    "media",
     "spacer_1",
     "tray",
     "notifications",
@@ -16,7 +16,7 @@ end = [
     "status",
     "network",
     "volume",
-    "session",
+    "battery",
     "lid-guard",
 ]
 radius = 0
@@ -24,7 +24,20 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 scale = 1.0000000074505806
 shadow = false
+start = ["session", "launcher", "clock", "spacer_1", "group:g1", "clipboard"]
 thickness = 32
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border = ""
+border_width = 1.0
+enabled = true
+fill = "on_secondary"
+id = "g1"
+members = ["temp", "sysmon_2", "sysmon_3"]
+opacity = 1.0
+padding = 10.0
 
 [control_center]
 sidebar = "full"
@@ -110,8 +123,6 @@ temperature_night = 3500
 
 [notification]
 background_opacity = 0.4999999888241291
-offset_x = 24
-offset_y = 10
 
 [osd]
 background_opacity = 0.5999999865889549
@@ -121,8 +132,10 @@ position_vertical = "center_right"
 scale = 1.1000000089406967
 
 [plugin_settings."davemhammer/tailscale"]
-manager_placement = "attached"
 manager_position = "auto"
+
+[plugin_settings."icefish/phone-operate"]
+main_placement = "floating"
 
 [plugin_settings."ycf/mawaqit"]
 city = "Tangier"
@@ -143,6 +156,7 @@ lang = "ar"
 settings_window_translucent = true
 
 [shell.panel]
+border_color = "primary_container"
 control_center_placement = "floating"
 transparency_mode = "glass"
 
@@ -177,6 +191,10 @@ path = "@HOME@/Pictures/bg/171f1e2486ae5882065e7900aaa88446 (1).jpg"
 [wallpaper.monitors.eDP-1]
 path = "@HOME@/Pictures/bg/171f1e2486ae5882065e7900aaa88446 (1).jpg"
 
+[widget.active_window]
+font_scale = 1.02
+max_length = 220
+
 [widget.bar]
 activeColor = "secondary"
 capsule = true
@@ -188,11 +206,31 @@ font_family = "Bogart Arabic"
 iconColor = "tertiary"
 type = "ycf/mawaqit:bar"
 
+[widget.battery]
+capsule = true
+capsule_radius = 4
+color = "primary"
+display_mode = "graphic"
+font_scale = 0.9500000000000001
+font_weight = 700
+scale = 1.05
+
+[widget.clock]
+font_weight = 700
+
 [widget.launcher.actions]
 left = "exec vicinae open"
 
 [widget.lid-guard]
 type = "8bury/lid-guard:lid-guard"
+
+[widget.media]
+glyph_position = "after"
+hide_when_no_media = false
+rotate_album_art = true
+
+[widget.spacer_1]
+enabled = false
 
 [widget.status]
 capsule = true
@@ -209,3 +247,22 @@ capsule_opacity = 0.6
 capsule_padding = 10
 font_scale = 1.2
 type = "icefish/phone-operate:status"
+
+[widget.sysmon_2]
+enabled = false
+
+[widget.sysmon_3]
+capsule_radius = 0
+font_family = "Iosevka"
+font_scale = 0.9
+visualization = "graph"
+
+[widget.temp]
+font_family = "Iosevka"
+font_scale = 0.9
+show_value = true
+stat = "cpu_usage"
+visualization = "graph"
+
+[widget.workspaces]
+anchor = true

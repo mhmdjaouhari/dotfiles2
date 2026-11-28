@@ -17,12 +17,25 @@ local gamingApps = "^(steam_app.*|gamescope)$"
 local gamingWorkspace = "name:gaming"
 
 hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
-hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
+hl.window_rule({
+    match = { xdg_tag = "^(.*game.*)$" },
+    workspace = gamingWorkspace,
+    fullscreen_state = 2,
+    content =
+    "game",
+    sync_fullscreen = true
+})
 hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
-hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
 hl.window_rule({
-    match = {
+    match = { class = "^(steam)$", title = "^(Launching\\.{3})$" },
+    float = true,
+    center = true,
+    workspace =
+        gamingWorkspace
+})
+hl.window_rule({
+    match            = {
         class         = gamingApps,
         title         = "^(.+)$",
         initial_title = "negative:^(.*\\\\home\\\\.*)$",
@@ -34,7 +47,7 @@ hl.window_rule({
     sync_fullscreen  = true,
 })
 hl.window_rule({
-    match = {
+    match            = {
         class         = "^(steam_app.*)$",
         initial_title = "^$",
     },
@@ -57,13 +70,14 @@ hl.window_rule({ match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?
 hl.window_rule({
     match = {
         class = "^(org\\.kde\\.dolphin)$",
-        title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
+        title =
+        "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
     },
     float = true,
     size = { "max(monitor_w, monitor_h)*0.50", "min(monitor_w, monitor_h)*0.55" },
     move = {
         "max(20, min(cursor_x - (window_w*0.50), monitor_w - window_w + 20))", -- X axis clamping
-        "max(20, min(cursor_y - 50, monitor_h - window_h + 20))" -- Y axis clamping
+        "max(20, min(cursor_y - 50, monitor_h - window_h + 20))"               -- Y axis clamping
     },
 })
 
@@ -72,7 +86,14 @@ local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]
 
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
 hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- Override opacity in favor of terminal settings for opacity. If your terminal doesn't support transparency, you can remove this rule.
-hl.window_rule({ match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" }, opacity = "1.0 override" })
+-- Ghostty's class is com.mitchellh.ghostty (not matched above). Its own background-opacity
+-- (0.8) handles the bg; slightly dim the whole window when unfocused.
+hl.window_rule({ match = { class = "^(com\\.mitchellh\\.ghostty)$" }, opacity = "1.0 override 0.9 override" })
+hl.window_rule({
+    match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" },
+    opacity =
+    "1.0 override"
+})
 
 -- Float Utility Windows
 local floatApps = {
@@ -90,7 +111,7 @@ local modalMatches = {
     { title = "^(File Upload|Choose wallpaper|Library)(.*)$" },
     { class = "^(.*dialog.*)$" },
     { title = "^(.*dialog.*)$" },
-    { class = "^(hyprland-share-picker)$"},
+    { class = "^(hyprland-share-picker)$" },
 }
 for _, m in ipairs(modalMatches) do hl.window_rule({ match = m, float = true }) end
 
@@ -106,15 +127,15 @@ hl.window_rule({
 
 -- Ignore maximize requests from all apps. You'll probably like this.
 hl.window_rule({
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
+    name           = "suppress-maximize-events",
+    match          = { class = ".*" },
     suppress_event = "maximize",
 })
 
 -- Fix some dragging issues with XWayland
 hl.window_rule({
-    name  = "fix-xwayland-drags",
-    match = {
+    name     = "fix-xwayland-drags",
+    match    = {
         class      = "^$",
         title      = "^$",
         xwayland   = true,

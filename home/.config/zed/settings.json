@@ -279,8 +279,8 @@
     ],
     "model_parameters": [],
     "commit_message_model": {
-      "provider": "deepseek",
-      "model": "deepseek/deepseek-flash",
+      "provider": "opencode",
+      "model": "go/deepseek-v4.1-flash",
       "enable_thinking": false,
     }
   },

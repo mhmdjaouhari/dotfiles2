@@ -59,6 +59,22 @@ ttf-ibm-plex          # IBM Plex Mono
 ttc-iosevka           # Iosevka (editor.fontFamily); Greybeard (terminal) is in the dotfiles fonts
 font-manager          # GTK app to install/preview/remove fonts (~/.local/share/fonts)
 
+# Files / document preview (lf is bound to ctrl-o in .zshrc)
+lf
+ueberzugpp            # image previews in lf
+nsxiv                 # image viewer
+zathura               # PDF viewer
+zathura-pdf-mupdf     # zathura PDF backend
+djvulibre             # DjVu viewer/support files
+mediainfo
+atool                 # archive listing/preview
+7zip
+odt2txt               # ODT text preview
+imagemagick
+perl-file-mimeinfo    # MIME detection used by lf previews
+lynx                  # HTML text preview
+gnome-epub-thumbnailer
+
 # Disks / storage
 gparted               # partition editor
 baobab                # disk usage analyser
