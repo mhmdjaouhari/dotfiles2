@@ -51,13 +51,23 @@ format_stage() {
         if [ -x "$luals" ]; then
             cat > "$WORK/fmt.lua" <<'EOF'
 local cf = require("code_format")
+local opts = { tabSize = 4, insertSpaces = true }
 for _, path in ipairs(arg) do
-    local f = assert(io.open(path, "rb")); local text = f:read("a"); f:close()
-    local ok, out = cf.format(path, text, { tabSize = 4, insertSpaces = true })
-    if ok and out ~= text then
-        f = assert(io.open(path, "wb")); f:write(out); f:close()
-    elseif not ok then
+    local f = assert(io.open(path, "rb")); local orig = f:read("a"); f:close()
+    -- One pass isn't always stable (an over-long call gets wrapped, then exploded into
+    -- one field per line on the next pass), so repeat until a fixed point, as Zed
+    -- would reach after saving the file a couple of times.
+    local text, ok = orig, true
+    for _ = 1, 5 do
+        local out
+        ok, out = cf.format(path, text, opts)
+        if not ok or out == text then break end
+        text = out
+    end
+    if not ok then
         io.stderr:write("lua format failed: ", path, "\n")
+    elseif text ~= orig then
+        f = assert(io.open(path, "wb")); f:write(text); f:close()
     end
 end
 EOF
