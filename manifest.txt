@@ -82,6 +82,7 @@ Pictures/bg
 .config/opencode/opencode.jsonc
 .config/opencode/cli.json
 .config/opencode/plugins
+.config/opencode/themes
 
 # --- Zed (zeditor): user settings, keymap, tasks.
 # Extensions live in settings.json's auto_install_extensions (Zed installs them on launch).

@@ -1,7 +1,8 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "tokyonight"
+    "name": "tokyonight-transparent",
+    "mode": "system"
   },
   "diffs": {
     "wrap": "word"

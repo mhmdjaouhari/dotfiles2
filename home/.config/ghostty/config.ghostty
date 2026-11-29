@@ -32,7 +32,7 @@ font-family = UW Ttyp0
 # Fallback fonts (used when a glyph is missing from the primary font).
 # "Ttyp0 Arabic Curvy Tall 2" is a bitmap Arabic font on Ttyp0's exact cell grid
 # (built from ~/Projects/ttyp0-arabic; `make install` there).
-font-family = Ttyp0 Arabic Curvy Tall 2
+font-family = Ttyp0 Arabic Unifont Tall
 font-size = 13
 adjust-cell-height = 10%
 # window-padding-x = 2
@@ -76,27 +76,7 @@ adjust-box-thickness = -2
 # Underlines are also 3px for this font (Alacritty: 1px).
 adjust-underline-thickness = -2
 
-# Match Alacritty's effective colours: alacritty.toml imports the noctalia theme but then
-# overrides fg/bg/palette with these Nord colours (the importing file wins). Without this,
-# Ghostty's lavender foreground (#c0caf5) hides Claude Code's lavender inline-code colour.
-foreground = #D8DEE9
-background = #1E222A
-palette = 0=#3B4252
-palette = 1=#BF616A
-palette = 2=#A3BE8C
-palette = 3=#EBCB8B
-palette = 4=#81A1C1
-palette = 5=#B48EAD
-palette = 6=#88C0D0
-palette = 7=#E5E9F0
-palette = 8=#4C566A
-palette = 9=#BF616A
-palette = 10=#A3BE8C
-palette = 11=#EBCB8B
-palette = 12=#81A1C1
-palette = 13=#B48EAD
-palette = 14=#8FBCBB
-palette = 15=#ECEFF4
+# Colours come from the Noctalia-generated theme (theme = noctalia, Tokyo Night).
 
 # Close tabs/windows without a confirmation dialog. (Ghostty has no "only confirm when
 # there are multiple tabs/splits" mode; the default `true` already skips it at an idle prompt

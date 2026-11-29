@@ -24,7 +24,15 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 scale = 1.0000000074505806
 shadow = false
-start = ["session", "launcher", "clock", "spacer_1", "group:g1", "clipboard"]
+start = [
+    "session",
+    "launcher",
+    "clock",
+    "spacer_1",
+    "group:g1",
+    "clipboard",
+    "keyboard_layout",
+]
 thickness = 32
 
 [[bar.default.capsule_group]]
@@ -143,12 +151,7 @@ country = "MA"
 method = "21"
 
 [plugins]
-enabled = [
-    "davemhammer/tailscale",
-    "8bury/lid-guard",
-    "ycf/mawaqit",
-    "icefish/phone-operate",
-]
+enabled = ["davemhammer/tailscale", "8bury/lid-guard", "ycf/mawaqit"]
 
 [shell]
 font_family = "Aktiv Grotesk"
@@ -217,6 +220,10 @@ scale = 1.05
 
 [widget.clock]
 font_weight = 700
+
+[widget.keyboard_layout]
+font_family = "Iosevka"
+peek_delay_ms = 1000
 
 [widget.launcher.actions]
 left = "exec vicinae open"
