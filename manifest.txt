@@ -27,6 +27,8 @@ Pictures/bg
 .local/share/fonts/Adobe/OpenType/Kawkab Mono
 .local/share/fonts/Unknown Vendor/TrueType/Kawkab Mono
 .local/share/fonts/Unknown Vendor/TrueType/Unifont
+.config/fontconfig/conf.d/55-arabic-ui-fallback.conf
+.config/fontconfig/conf.d/50-ttyp0-arabic-fallback.conf
 
 # --- Qt 5/6 theming (Aktiv Grotesk 12, matching Vicinae and GTK). Noctalia writes
 # the colors/ subdirectories, so only the config files are tracked.

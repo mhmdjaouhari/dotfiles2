@@ -87,3 +87,8 @@ tailscale             # tailscaled system unit, enabled by setup.sh (`sudo tails
 
 # AI coding agent (stable). The beta comes from npm as `opencode-beta`, see setup.sh.
 opencode
+
+# Multi-media
+yt-dlp
+handbrake
+audacity

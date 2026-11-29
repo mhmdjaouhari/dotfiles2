@@ -1,3 +1,5 @@
 # Installed with: yay -S --needed (or paru)
 vicinae-bin         # launcher (noctalia launcher widget action); enabled by setup.sh and started from hypr/config/autostart.lua
 uw-ttyp0-font       # terminal font (alacritty / ghostty)
+bicon-git
+otb-unifont
