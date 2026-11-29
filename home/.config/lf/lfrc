@@ -25,6 +25,9 @@ set hiddenfiles ".*:*.aux:*.log:*.bbl:*.bcf:*.blg:*.run.xml"
 set cleaner '~/.config/lf/cleaner'
 set previewer '~/.config/lf/scope'
 set autoquit true
+set sortby time
+set info time
+set reverse!
 
 # cmds/functions
 cmd open ${{
@@ -168,7 +171,6 @@ map o &mimeopen "$f"
 map O $mimeopen --ask "$f"
 
 map A :rename; cmd-end # at the very end
-map c push A<c-u> # new rename
 map I :rename; cmd-home # at the very beginning
 map i :rename # before extension
 map a :rename; cmd-right # after extension
