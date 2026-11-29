@@ -22,7 +22,7 @@
    "theme": {
       "dark": {
          "name": "tokyo-night",
-         "icon_theme": "Breeze Dark"
+         "icon_theme": "WhiteSur-tokyonight-dark"
       }
    },
    "telemetry": {
@@ -51,6 +51,15 @@
          "enabled": true,
          "preferences": {
             "database": ""
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
          }
       }
    }
