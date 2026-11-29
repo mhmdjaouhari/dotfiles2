@@ -20,7 +20,7 @@ hl.config({
 })
 
 -- Bezier curves
-hl.curve("quick", { type = "bezier", points = { {0.15, 0.0}, {0.1, 1.0} } })
+hl.curve("quick", { type = "bezier", points = { { 0.15, 0.0 }, { 0.1, 1.0 } } })
 
 -- Animations
 hl.animation({

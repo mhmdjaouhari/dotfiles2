@@ -3,6 +3,7 @@ font/ttf=com.github.FontManager.FontViewer.desktop;
 image/jpeg=dev.noctalia.Noctalia.Annotator.desktop;swayimg.desktop;org.gnome.Loupe.desktop;
 application/json=org.gnome.TextEditor.desktop;
 image/vnd.adobe.photoshop=ai.storyteller.photocraft.desktop;
+video/mp4=mpv.desktop;
 
 [Default Applications]
 inode/directory=org.kde.dolphin.desktop;
@@ -16,3 +17,4 @@ image/jpeg=org.gnome.Loupe.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 application/json=org.gnome.TextEditor.desktop
 image/vnd.adobe.photoshop=ai.storyteller.photocraft.desktop
+video/mp4=mpv.desktop

@@ -18,7 +18,7 @@ hl.config({
         },
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
-        force_default_wallpaper = 0, -- no random anime wall0-2.png
+        force_default_wallpaper = 0,      -- no random anime wall0-2.png
         background_color = "rgb(101417)", -- plain dark fill instead of the logo until the wallpaper loads
         middle_click_paste = false,
         enable_swallow = true,
