@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# mp42 — losslessly remux MP4s to the mp42 brand (with creation_time and faststart).
+# Usage: mp42 [-f] FILE.mp4 [FILE.mp4 ...]
+#   Writes FILE-mp42.mp4 next to each input. -f overwrites existing outputs.
+set -euo pipefail
+
+overwrite=-n
+if [[ ${1:-} == -f ]]; then overwrite=-y; shift; fi
+if [[ $# -eq 0 || ${1:-} == -h || ${1:-} == --help ]]; then
+  sed -n '2,4s/^# \{0,1\}//p' "$0"; exit $(( $# == 0 ))
+fi
+
+status=0
+for in in "$@"; do
+  if [[ ! -f $in ]]; then echo "mp42: no such file: $in" >&2; status=1; continue; fi
+  out="${in%.*}-mp42.mp4"
+  if ffmpeg -hide_banner -v error $overwrite -i "$in" -map 0 -c copy \
+       -brand mp42 -movflags +faststart -metadata creation_time=now "$out"; then
+    echo "$out"
+  else
+    echo "mp42: failed: $in" >&2; status=1
+  fi
+done
+exit $status

@@ -127,7 +127,7 @@ show_weather = true
 
 [nightlight]
 enabled = true
-temperature_night = 3500
+temperature_night = 2900
 
 [notification]
 background_opacity = 0.4999999888241291
