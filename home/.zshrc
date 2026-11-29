@@ -36,5 +36,19 @@ lfcd () {
 }
 bindkey -s '^o' '^ulfcd\n'
 
+# Directory bookmarks from ~/.config/shell/bm-dirs ("key path" per line, # comments).
+# `cf` cds there and lists it; `~cf` is a zsh named dir (cp x ~cf/, cd ~cf/hypr).
+# lf reads the same file for its fzf jump (J).
+bmdirs="${XDG_CONFIG_HOME:-$HOME/.config}/shell/bm-dirs"
+if [[ -r $bmdirs ]]; then
+    while read -r bmkey bmdir _; do
+        [[ -z $bmkey || $bmkey == \#* ]] && continue
+        bmdir=${(e)bmdir}  # expand $HOME and ${XDG_*:-...}
+        alias $bmkey="cd ${(q)bmdir} && ls -A"
+        hash -d $bmkey=$bmdir
+    done < $bmdirs
+fi
+unset bmdirs bmkey bmdir
+
 # Personal scripts
 export PATH="$HOME/.local/bin:$PATH"
