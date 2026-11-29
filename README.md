@@ -16,7 +16,7 @@ Log out and back in afterwards (shell change + Noctalia settings).
 
 | Command | Direction | What it does |
 |---|---|---|
-| `./sync.sh [--commit]` | machine → repo | Copies everything in `manifest.txt` into `home/`, scrubs personal data, stages (or commits) |
+| `./sync.sh [--commit]` | machine → repo | Copies everything in `manifest.txt` into `home/`, scrubs personal data, formats `.toml`/`.lua` with Zed's formatters (taplo, lua-language-server), stages (or commits) |
 | `./install.sh [--dry-run]` | repo → machine | Copies `home/` into `$HOME`, backing up overwritten files to `~/.dotfiles-backup/<timestamp>/` |
 | `./setup.sh [--no-install]` | — | Idempotent bootstrap: `packages/pacman.txt`, `packages/aur.txt` (yay/paru), zsh as login shell, nvm + Node LTS, LazyVim starter, HyprMod via `uv`, `opencode-beta`, VSCodium extensions + tsgo |
 

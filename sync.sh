@@ -26,27 +26,79 @@ scrub() {
     replace_in_text_files "$1" "$HOME" "$HOME_TOKEN"
 }
 
-# 1. Copy into a temp dir and scrub there, so ./home never holds unscrubbed data,
-#    even if a copy fails halfway.
-STAGE=$(mktemp -d)
-trap 'rm -rf "$STAGE"' EXIT
-ENTRIES=()
-while IFS= read -r entry; do
-    if [ ! -e "$HOME/$entry" ] && [ ! -L "$HOME/$entry" ]; then
-        warn "missing on this machine, skipped: ~/$entry"
-        continue
-    fi
-    info "~/$entry"
-    copy_entry "$HOME/$entry" "$STAGE/$entry"
-    ENTRIES+=("$entry")
-done < <(manifest_entries)
-scrub "$STAGE"
+# Format .toml and .lua files under $1 with the formatters Zed itself uses (taplo from
+# the TOML extension, lua-language-server's built-in formatter from the Lua extension),
+# with Zed's 4-space indent, so the repo matches what format-on-save in Zed produces.
+# Skipped with a warning when the Zed extensions aren't installed.
+format_stage() {
+    local zed="$HOME/.local/share/zed/extensions/work" taplo luals
+    local -a toml lua
+    mapfile -d '' toml < <(find "$1" -type f -name '*.toml' -print0)
+    mapfile -d '' lua < <(find "$1" -type f -name '*.lua' -print0)
 
-# 2. Mirror the scrubbed copy into ./home (--delete: files removed locally go away here too).
-mkdir -p "$STORE"
-for entry in "${ENTRIES[@]}"; do
-    copy_entry "$STAGE/$entry" "$STORE/$entry" --delete --delete-excluded --checksum
-done
+    taplo=$(command -v taplo || printf '%s\n' "$zed"/toml/taplo-*/taplo | sort -V | tail -n1)
+    if [ ${#toml[@]} -gt 0 ]; then
+        if [ -x "$taplo" ]; then
+            RUST_LOG=error "$taplo" fmt -o indent_string='    ' "${toml[@]}" \
+                || warn "taplo failed on some .toml files (left as-is)"
+        else
+            warn "taplo not found (install Zed's TOML extension), .toml files not formatted"
+        fi
+    fi
+
+    luals=$(printf '%s\n' "$zed"/lua/lua-language-server-*/bin/lua-language-server | sort -V | tail -n1)
+    if [ ${#lua[@]} -gt 0 ]; then
+        if [ -x "$luals" ]; then
+            cat > "$WORK/fmt.lua" <<'EOF'
+local cf = require("code_format")
+for _, path in ipairs(arg) do
+    local f = assert(io.open(path, "rb")); local text = f:read("a"); f:close()
+    local ok, out = cf.format(path, text, { tabSize = 4, insertSpaces = true })
+    if ok and out ~= text then
+        f = assert(io.open(path, "wb")); f:write(out); f:close()
+    elseif not ok then
+        io.stderr:write("lua format failed: ", path, "\n")
+    end
+end
+EOF
+            "$luals" "$WORK/fmt.lua" "${lua[@]}" || warn "lua formatting failed (left as-is)"
+        else
+            warn "lua-language-server not found (install Zed's Lua extension), .lua files not formatted"
+        fi
+    fi
+}
+
+# 1. Copy everything into a temp dir in a single rsync and scrub/format there, so ./home
+#    never holds unscrubbed data, even if a copy fails halfway.
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+STAGE="$WORK/stage"
+mkdir -p "$STAGE" "$STORE"
+: > "$WORK/live"   # entries present on this machine
+: > "$WORK/kept"   # entries missing here: keep the repo copy as-is
+while IFS= read -r entry; do
+    if [ -e "$HOME/$entry" ] || [ -L "$HOME/$entry" ]; then
+        info "~/$entry"
+        printf '%s\n' "$entry" >> "$WORK/live"
+    else
+        warn "missing on this machine, skipped: ~/$entry"
+        if [ -e "$STORE/$entry" ] || [ -L "$STORE/$entry" ]; then
+            printf '%s\n' "$entry" >> "$WORK/kept"
+        fi
+    fi
+done < <(manifest_entries)
+
+# --files-from implies --relative (paths keep their ~/-relative location); -r is needed
+# because --files-from turns recursion off. Symlinks are copied as links.
+rsync -a -r "${EXCLUDES[@]}" --files-from="$WORK/live" "$HOME/" "$STAGE/"
+scrub "$STAGE"
+format_stage "$STAGE"
+[ -s "$WORK/kept" ] && rsync -a -r --files-from="$WORK/kept" "$STORE/" "$STAGE/"
+
+# 2. Mirror the staged tree into ./home. --delete: files removed locally (or entries
+#    removed from manifest.txt) go away here too. --checksum: only rewrite files whose
+#    content changed (scrub/format bump mtimes).
+rsync -a --delete --delete-excluded --checksum "${EXCLUDES[@]}" "$STAGE/" "$STORE/"
 
 # 3. VSCodium extension list. TypeScriptTeam.vscode-typescript is the tsgo repack
 #    made by ~/.local/bin/update-tsgo-ext, so it's installed by that script instead.
