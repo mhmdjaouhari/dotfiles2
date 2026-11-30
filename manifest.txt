@@ -100,6 +100,9 @@ Pictures/bg
 .config/zed/keymap.json
 .config/zed/tasks.json
 
+# --- Neovim
+.config/nvim/lua/config/options.lua
+
 # --- Multi-media
 # mp42 helper for filmcraft output
 .local/bin/mp42

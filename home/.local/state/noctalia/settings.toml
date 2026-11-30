@@ -151,7 +151,12 @@ country = "MA"
 method = "21"
 
 [plugins]
-enabled = ["davemhammer/tailscale", "8bury/lid-guard", "ycf/mawaqit"]
+enabled = [
+    "davemhammer/tailscale",
+    "8bury/lid-guard",
+    "ycf/mawaqit",
+    "icefish/phone-operate",
+]
 
 [shell]
 font_family = "Aktiv Grotesk"
