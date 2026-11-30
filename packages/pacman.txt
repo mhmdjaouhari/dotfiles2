@@ -38,6 +38,7 @@ zsh-history-substring-search
 # Terminals (alacritty is TERMINAL in variables.lua)
 alacritty
 ghostty
+wezterm
 
 # Dev / editor (LazyVim requirements)
 git

@@ -89,6 +89,8 @@ hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" }) -- O
 -- Ghostty's class is com.mitchellh.ghostty (not matched above). Its own background-opacity
 -- (0.8) handles the bg; slightly dim the whole window when unfocused.
 hl.window_rule({ match = { class = "^(com\\.mitchellh\\.ghostty)$" }, opacity = "1.0 override 0.9 override" })
+-- WezTerm: same treatment as Ghostty (its own window_background_opacity = 0.8).
+hl.window_rule({ match = { class = "^(org\\.wezfurlong\\.wezterm)$" }, opacity = "1.0 override 0.9 override" })
 hl.window_rule({
     match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" },
     opacity =
