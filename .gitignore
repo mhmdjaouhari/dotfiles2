@@ -29,6 +29,8 @@ home/.config/gtk-4.0/assets
 !/home/.local/share/fonts/Unknown Vendor/TrueType/Greybeard 15px/
 !/home/.local/share/fonts/Unknown Vendor/TrueType/Kawkab Mono/
 !/home/.local/share/fonts/Unknown Vendor/TrueType/Unifont/
+!/home/.local/share/fonts/Zetafonts/TrueType/Bogart Arabic/
+
 
 # Adobe/OpenType: Kawkab Mono (Regular + Bold).
 /home/.local/share/fonts/Adobe/*

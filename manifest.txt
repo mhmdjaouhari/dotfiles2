@@ -27,6 +27,7 @@ Pictures/bg
 .local/share/fonts/Adobe/OpenType/Kawkab Mono
 .local/share/fonts/Unknown Vendor/TrueType/Kawkab Mono
 .local/share/fonts/Unknown Vendor/TrueType/Unifont
+.local/share/fonts/Zetafonts/TrueType/Bogart Arabic
 .config/fontconfig/conf.d/55-arabic-ui-fallback.conf
 .config/fontconfig/conf.d/50-ttyp0-arabic-fallback.conf
 
