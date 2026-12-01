@@ -73,15 +73,15 @@ hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating =
 ---- LAUNCHER ----
 ------------------
 
--- WezTerm: `wezterm start` opens the window in the already-running GUI process if there is one
--- (otherwise this becomes the GUI process, as a uwsm service so it reads the live systemd env).
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " start"))
+-- WezTerm: wezterm-window hands the window to the running GUI process (~100 ms), or starts
+-- the GUI as a uwsm service (live systemd env) when there is none. See ~/.local/bin/wezterm-window.
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("~/.local/bin/wezterm-window"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " start -- btop"))
+hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("~/.local/bin/wezterm-window -- btop"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))

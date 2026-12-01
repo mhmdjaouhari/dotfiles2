@@ -42,7 +42,7 @@ if [ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
 fi
 # (~/.zshrc and ~/.p10k.zsh themselves come from the dotfiles, step 7.)
 
-# --- 4. nvm (~/.zshrc loads it from ~/.config/nvm)
+# --- 4. nvm (lives in ~/.config/nvm; ~/.config/zsh/nvm-lazy.zsh loads it on first use)
 export NVM_DIR="$HOME/.config/nvm"
 if [ ! -s "$NVM_DIR/nvm.sh" ]; then
     info "Installing nvm into $NVM_DIR"

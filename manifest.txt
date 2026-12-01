@@ -39,8 +39,9 @@ Pictures/bg
 # --- Shell: zsh (cachyos-zsh-config + powerlevel10k)
 .zshrc
 .p10k.zsh
-# Desktop notification when a long command finishes (sourced from .zshrc, WezTerm only)
-.config/zsh/notify-on-finish.zsh
+# zsh snippets sourced from .zshrc: notify-on-finish.zsh (desktop notification when a
+# long command finishes, WezTerm only), nvm-lazy.zsh (nvm loaded on first use)
+.config/zsh
 
 # --- Directory bookmarks (from voidrice): read by .zshrc (cd aliases + ~named dirs)
 # and by lf's fzf jump (J).
@@ -51,6 +52,8 @@ Pictures/bg
 .config/ghostty
 # WezTerm: native bidi (no bicon); colours read from ghostty/themes/noctalia at load time
 .config/wezterm/wezterm.lua
+# SUPER+Return launcher: hands the window to the running WezTerm GUI, skipping uwsm
+.local/bin/wezterm-window
 
 # --- lf (terminal file manager, bound to ctrl-o in .zshrc) with its ueberzug
 # previewer (scope) and cleaner scripts. Marks/history live in ~/.local/share/lf.

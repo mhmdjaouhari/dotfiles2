@@ -1,0 +1,13 @@
+#!/bin/sh
+# Open a WezTerm window as fast as possible (SUPER+Return in hypr/config/binds.lua).
+#   wezterm-window            new window with the default shell
+#   wezterm-window -- btop    new window running a command
+#
+# GUI already running: `wezterm start` hands the window to it (~100 ms). Going through
+# uwsm here would add ~170 ms for nothing, since the window lives in the existing process.
+# No GUI yet: start it as a uwsm service so it reads the live systemd env (LANG from
+# toggle-lang), like the other launchers in binds.lua.
+if wezterm cli --no-auto-start list >/dev/null 2>&1; then
+    exec wezterm start "$@"
+fi
+exec uwsm app -t service -- wezterm start "$@"

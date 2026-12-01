@@ -2,7 +2,10 @@
 -- Where the two disagree, Ghostty (the Hyprland default terminal) wins; the Alacritty value is noted.
 local wezterm = require("wezterm")
 local act = wezterm.action
-local config = wezterm.config_builder()
+-- Plain table, not wezterm.config_builder(): the builder validates every assignment
+-- (~10 ms each here, and the config is evaluated several times per launch), which made
+-- a cold start ~620 ms instead of ~170 ms. Trade-off: misspelled keys are silently ignored.
+local config = {}
 
 ---------------------------------------------------------------------------
 -- Colours: read the Noctalia-generated Ghostty theme at load time, so a
