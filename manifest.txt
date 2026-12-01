@@ -38,6 +38,8 @@ Pictures/bg
 # --- Shell: zsh (cachyos-zsh-config + powerlevel10k)
 .zshrc
 .p10k.zsh
+# Desktop notification when a long command finishes (sourced from .zshrc, WezTerm only)
+.config/zsh/notify-on-finish.zsh
 
 # --- Directory bookmarks (from voidrice): read by .zshrc (cd aliases + ~named dirs)
 # and by lf's fzf jump (J).

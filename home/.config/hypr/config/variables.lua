@@ -1,6 +1,6 @@
 -- Hyprland default apps
 
-TERMINAL        = "ghostty"
+TERMINAL        = "wezterm"
 FILE_MANAGER    = "nautilus"
 BROWSER         = "brave"
 EDITOR          = "gnome-text-editor --new-window"

@@ -126,6 +126,14 @@ config.window_close_confirmation = "NeverPrompt" -- confirm-close-surface = fals
 config.audible_bell = "Disabled"
 config.check_for_updates = false
 
+---------------------------------------------------------------------------
+-- Desktop notifications (OSC 9 / OSC 777 -> D-Bus), e.g. from
+-- ~/.config/zsh/notify-on-finish.zsh.
+-- AlwaysShow because WezTerm doesn't see focus loss under Hyprland, so the
+-- Suppress* modes drop every notification; the zsh hook does the focus check.
+---------------------------------------------------------------------------
+config.notification_handling = "AlwaysShow"
+
 -- Tabs: hidden unless there is more than one (like Ghostty/Alacritty: no tab bar by default).
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = true

@@ -50,3 +50,4 @@ unset bmdirs bmkey bmdir
 
 # Personal scripts
 export PATH="$HOME/.local/bin:$PATH"
+source ~/.config/zsh/notify-on-finish.zsh

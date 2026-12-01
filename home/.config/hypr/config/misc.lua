@@ -22,7 +22,7 @@ hl.config({
         background_color = "rgb(101417)", -- plain dark fill instead of the logo until the wallpaper loads
         middle_click_paste = false,
         enable_swallow = true,
-        swallow_regex = "(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)",
+        swallow_regex = "(kitty|ghostty|wezterm|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)",
         vrr = 3,
         allow_session_lock_restore = true, -- let a restarted noctalia take over a lock whose client died
     },
