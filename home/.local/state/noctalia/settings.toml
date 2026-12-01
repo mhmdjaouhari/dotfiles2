@@ -9,7 +9,6 @@ center = ["media", "workspaces", "spacer_1", "active_window"]
 concave_edge_corners = false
 end = [
     "spacer_1",
-    "tray",
     "notifications",
     "bar",
     "status_2",
@@ -30,6 +29,7 @@ start = [
     "clock",
     "spacer_1",
     "group:g1",
+    "tray",
     "clipboard",
     "keyboard_layout",
 ]
@@ -277,4 +277,5 @@ stat = "cpu_usage"
 visualization = "graph"
 
 [widget.workspaces]
+active_pill_size = 1.5
 anchor = true

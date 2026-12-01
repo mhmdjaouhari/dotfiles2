@@ -280,7 +280,7 @@
     "model_parameters": [],
     "commit_message_model": {
       "provider": "opencode",
-      "model": "go/deepseek-v4.1-flash",
+      "model": "go/glm-5.3-flash",
       "enable_thinking": false,
     }
   },
