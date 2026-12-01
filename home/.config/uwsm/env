@@ -1,4 +1,7 @@
 export BROWSER=brave
+# Launch apps as systemd services so they take the live systemd environment
+# (e.g. LANG changed by toggle-lang) instead of the launcher's frozen one.
+export UWSM_APP_UNIT_TYPE=service
 export QT_QPA_PLATFORM="wayland;xcb"
 export QT_QPA_PLATFORMTHEME="qt5ct:qt6ct"
 export ELECTRON_OZONE_PLATFORM_HINT=auto

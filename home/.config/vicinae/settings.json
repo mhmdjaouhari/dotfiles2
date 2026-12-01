@@ -42,6 +42,14 @@
       "clipboard:history"
    ],
    "providers": {
+      "files": {
+         "preferences": {
+            "excludedIndexingPaths": [
+               "@HOME@/.config/BraveSoftware",
+               "@HOME@/.claude"
+            ]
+         }
+      },
       "@dagimg-dot/store.vicinae.wifi-commander": {
          "preferences": {
             "network-cli-tool": "nmcli"

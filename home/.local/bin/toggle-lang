@@ -1,0 +1,70 @@
+#!/bin/sh
+# Toggle the UI language between English and Arabic without logging out.
+# Usage: toggle-lang [en|ar]   (no argument = toggle)
+#
+# Apps launched after this run (uwsm binds, Noctalia launcher, vicinae, D-Bus
+# activated apps) start in the new language. Already-running apps keep theirs;
+# single-instance apps (Firefox, Chromium, Electron, Ghostty) must be fully quit.
+
+EN=en_US.UTF-8
+AR=ar_MA.UTF-8
+
+current=$(systemctl --user show-environment | sed -n 's/^LANG=//p')
+case "$1" in
+  en) L=$EN ;;
+  ar) L=$AR ;;
+  "") [ "$current" = "$AR" ] && L=$EN || L=$AR ;;
+  *) echo "usage: toggle-lang [en|ar]" >&2; exit 1 ;;
+esac
+
+# 1. systemd user manager (uwsm apps, Noctalia launcher) + D-Bus activated apps
+systemctl --user set-environment LANG="$L"
+dbus-update-activation-environment --systemd LANG="$L"
+
+# 2. Persist for next login. Arch reads this file INSTEAD of /etc/locale.conf,
+#    so the Arabic formats (numbers, dates, currency...) are repeated here.
+cat > "$HOME/.config/locale.conf" <<EOF
+LANG=$L
+LC_NUMERIC=$AR
+LC_TIME=$AR
+LC_MONETARY=$AR
+LC_PAPER=$AR
+LC_NAME=$AR
+LC_ADDRESS=$AR
+LC_TELEPHONE=$AR
+LC_MEASUREMENT=$AR
+LC_IDENTIFICATION=$AR
+EOF
+
+notify-send "Language" "Switched to $L — relaunch apps to apply"
+
+# 3. Restart long-running helpers so they pick up the new language
+systemctl --user restart xdg-desktop-portal-gtk xdg-desktop-portal-hyprland xdg-desktop-portal 2>/dev/null
+
+# 3b. Restart vicinae (its own UI language). Interrupting a scan of $HOME makes
+#     it re-index everything on next start, so wait (max 60s) for any running
+#     home scan to finish first.
+if systemctl --user is-active -q vicinae; then
+  db="$HOME/.cache/vicinae/file-indexer/file-indexer.db"
+  home_scans() {  # number of running $HOME scans; 0 if unknown (no sqlite3/db)
+    command -v sqlite3 >/dev/null && [ -r "$db" ] || { echo 0; return; }
+    n=$(sqlite3 -readonly "$db" "select count(*) from scan_history where \
+      entrypoint='$HOME' and status=1 and finished_at is null \
+      and created_at > unixepoch()-1800;" 2>/dev/null)
+    echo "${n:-0}"
+  }
+  i=0
+  while [ $i -lt 60 ] && [ "$(home_scans)" -gt 0 ]; do
+    sleep 1; i=$((i + 1))
+  done
+  systemctl --user restart vicinae
+fi
+
+# 4. Restart the Noctalia shell (bar, panels) in the new language
+if pgrep -x noctalia >/dev/null; then
+  pkill -x noctalia
+  while pgrep -x noctalia >/dev/null; do sleep 0.2; done
+  LANG="$L" setsid -f noctalia >/dev/null 2>&1
+fi
+
+echo "LANG=$L"

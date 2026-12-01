@@ -1,6 +1,7 @@
 local mainMod = "SUPER"
 local noctCall = "noctalia msg "
-local launchPrefix = "uwsm app -- " -- if you are not using UWSM, make this empty (e.g. "")
+-- "-t service": app gets the live systemd env (e.g. LANG from toggle-lang), not Hyprland's frozen one
+local launchPrefix = "uwsm app -t service -- " -- if you are not using UWSM, make this empty (e.g. "")
 
 ---------------------------
 ---- WINDOW MANAGEMENT ----
@@ -121,6 +122,9 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscree
 local recScript = "~/.config/hypr/scripts/record.sh"
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(recScript .. " region"))
 hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd(recScript .. " screen"))
+
+-- Language: toggle UI language English <-> Arabic (relaunch apps to apply)
+hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("~/.local/bin/toggle-lang"))
 
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
