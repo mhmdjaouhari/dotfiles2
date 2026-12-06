@@ -1,0 +1,83 @@
+{
+  "bookmark_bar.show_on_all_tabs": false,
+  "bookmark_bar.visibility_state": 1,
+  "brave.accelerators": {
+    "39003": [
+      "F10",
+      "AltGr",
+      "Alt"
+    ]
+  },
+  "brave.ai_chat.show_toolbar_button": false,
+  "brave.brave_search.show-ntp-chat": true,
+  "brave.brave_search.show-ntp-search": true,
+  "brave.darker_mode": true,
+  "brave.enable_window_closing_confirm": false,
+  "brave.location_bar_is_wide": true,
+  "brave.new_tab_page": {
+    "background": {
+      "random": false,
+      "selected_value": "msid1-colorization-expanded2.jpg",
+      "type": "custom_image"
+    },
+    "custom_background_image_list": [
+      "msid1-colorization-expanded2.jpg"
+    ],
+    "show_background_image": true,
+    "show_brave_news": false,
+    "show_rewards": false,
+    "show_stats": false,
+    "show_together": false
+  },
+  "brave.news.open-articles-in-new-tab": true,
+  "brave.show_side_panel_button": false,
+  "brave.sidebar": {
+    "sidebar_show_option": 3
+  },
+  "brave.tabs": {
+    "scrollable_horizontal_tab_strip": false,
+    "tree_tabs_enabled": false,
+    "vertical_tabs_collapsed": false,
+    "vertical_tabs_enabled": true,
+    "vertical_tabs_expanded_width": 183,
+    "vertical_tabs_on_right": true,
+    "vertical_tabs_show_scrollbar": false
+  },
+  "brave.wallet.show_wallet_icon_on_toolbar": false,
+  "brave.web_view_rounded_corners": false,
+  "browser.custom_chrome_frame": true,
+  "browser.pin_split_tab_button": true,
+  "extensions.theme.system_theme": 1,
+  "https_first_balanced_mode_enabled": true,
+  "https_only_mode_enabled": false,
+  "intl.accept_languages": "en,en-US,ar,fr",
+  "intl.selected_languages": "en,en-US,ar,fr",
+  "omnibox.prevent_url_elisions": true,
+  "savefile.default_directory": "@HOME@/Downloads",
+  "spellcheck.dictionaries": [
+    "en-US"
+  ],
+  "toolbar.pinned_actions": [
+    "kActionShowChromeLabs",
+    "kActionSidePanelShowBookmarks",
+    "kActionShowDownloads",
+    "kActionQrCodeGenerator",
+    "kActionCopyUrl",
+    "kActionSendTabToSelf",
+    "kActionTaskManager",
+    "kActionDevTools"
+  ],
+  "translate_blocked_languages": [
+    "en",
+    "ar",
+    "fr"
+  ],
+  "vertical_tabs.uncollapsed_width": 240,
+  "webkit.webprefs": {
+    "fonts": {
+      "standard": {
+        "Zyyy": "Noto Sans Arabic UI"
+      }
+    }
+  }
+}

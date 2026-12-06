@@ -74,6 +74,10 @@ Pictures/bg
 # $BROWSER lives in .config/uwsm/env; this file fixes links opened from other apps.
 .config/mimeapps.list
 
+# --- Brave: the custom new-tab background (named in packages/brave-settings.json).
+# Settings, extensions and extension settings are exported by sync.sh into packages/.
+.config/BraveSoftware/Brave-Browser/Default/sanitized_background_images
+
 # --- Vicinae launcher: config + installed store extensions (keepassxc, wifi-commander)
 .config/vicinae/settings.json
 .local/share/vicinae/extensions

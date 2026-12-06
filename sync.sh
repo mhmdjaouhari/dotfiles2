@@ -152,7 +152,12 @@ if [ -f "$BRAVE_PROFILE/Preferences" ] && command -v jq >/dev/null; then
         done
     } > "$REPO_DIR/packages/brave-extensions.txt"
 
-    # Their settings, as JSON (allowlisted extensions/keys only, see brave-ext-settings.py).
+    # Brave's own settings (allowlisted paths of Preferences, see brave-prefs.py).
+    info "Brave settings -> packages/brave-settings.json"
+    python3 -I "$REPO_DIR/brave-prefs.py" export "$REPO_DIR/packages/brave-settings.json" \
+        || warn "Brave settings export failed"
+
+    # Extension settings, as JSON (allowlisted extensions/keys only, see brave-ext-settings.py).
     info "Brave extension settings -> packages/brave-extension-settings/"
     if brave_ext_settings export "$WORK/brave-ext"; then
         mkdir -p "$REPO_DIR/packages/brave-extension-settings"
