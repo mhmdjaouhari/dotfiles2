@@ -82,11 +82,34 @@ visible = true
 [desktop_widgets.widget]
 
 [dock]
-auto_hide = true
+background_opacity = 0.1099999975413084
+cross_axis_padding = 4
 enabled = true
-magnification_scale = 1.7000000104308128
+inactive_opacity = 0.9999999776482582
+inactive_scale = 1.0
+item_spacing = 0
+main_axis_padding = 8
+margin_edge = 4
+pinned = [
+    "brave-browser",
+    "org.gnome.Nautilus",
+    "dev.zed.Zed",
+    "opencode-rune",
+    "ai.storyteller.photocraft",
+    "ai.storyteller.effectcraft",
+    "ai.storyteller.vectorcraft",
+    "ai.storyteller.filmcraft",
+    "ai.storyteller.pdfcraft",
+    "org.inkscape.Inkscape",
+    "vscodium",
+    "org.keepassxc.KeePassXC",
+    "org.telegram.desktop",
+    "org.fontforge.FontForge",
+    "org.gnome.baobab",
+]
 reserve_space = false
 show_dots = true
+smart_auto_hide = true
 
 [lockscreen_widgets]
 enabled = true
@@ -133,10 +156,10 @@ show_unlock_hint = true
 show_weather = true
 
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-box_height = 240.0
-box_width = 432.0
-cx = 960.0
-cy = 484.0
+box_height = 384.0
+box_width = 656.0
+cx = 1096.875
+cy = 368.31640625
 output = "eDP-1"
 placement_height = 1080.0
 placement_width = 1920.0
@@ -160,10 +183,10 @@ show_seconds = true
 timezone = ""
 
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-box_height = 208.0
-box_width = 208.0
-cx = 960.0
-cy = 300.0
+box_height = 341.40625
+box_width = 348.734375
+cx = 596.98828125
+cy = 404.890625
 output = "eDP-1"
 placement_height = 1080.0
 placement_width = 1920.0
@@ -175,10 +198,10 @@ background = false
 clock_style = "analog"
 
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
-box_height = 48.0
-box_width = 448.0
-cx = 960.0
-cy = 580.0
+box_height = 176.0
+box_width = 608.0
+cx = 1110.01953125
+cy = 517.69140625
 output = "eDP-1"
 placement_height = 1080.0
 placement_width = 1920.0

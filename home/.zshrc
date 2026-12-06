@@ -49,3 +49,8 @@ unset bmdirs bmkey bmdir
 # Personal scripts
 export PATH="$HOME/.local/bin:$PATH"
 source ~/.config/zsh/notify-on-finish.zsh
+
+export ANDROID_HOME="$HOME/Android/Sdk"
+# export JAVA_HOME="/opt/android-studio/jbr"
+export JAVA_HOME="/usr/bin/java"
+export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin"
