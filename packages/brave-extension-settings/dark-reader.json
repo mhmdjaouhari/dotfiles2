@@ -1,0 +1,168 @@
+{
+  "id": "eimadpbcbfnmbkopoojfekhnkhdbieeh",
+  "local": {
+    "enabledByDefault": true,
+    "schemeVersion": 2
+  },
+  "sync": {
+    "automation": {
+      "behavior": "OnOff",
+      "enabled": false,
+      "mode": ""
+    },
+    "changeBrowserTheme": false,
+    "customThemes": [
+      {
+        "builtIn": true,
+        "theme": {
+          "brightness": 100,
+          "contrast": 100,
+          "darkColorScheme": "Default",
+          "darkSchemeBackgroundColor": "#181a1b",
+          "darkSchemeTextColor": "#e8e6e3",
+          "engine": "cssFilter",
+          "fontFamily": "Open Sans",
+          "grayscale": 0,
+          "immediateModify": false,
+          "lightColorScheme": "Default",
+          "lightSchemeBackgroundColor": "#dcdad7",
+          "lightSchemeTextColor": "#181a1b",
+          "mode": 1,
+          "scrollbarColor": "",
+          "selectionColor": "auto",
+          "sepia": 0,
+          "styleSystemControls": false,
+          "stylesheet": "",
+          "textStroke": 0,
+          "useFont": false
+        },
+        "url": [
+          "*.officeapps.live.com"
+        ]
+      },
+      {
+        "builtIn": true,
+        "theme": {
+          "brightness": 100,
+          "contrast": 100,
+          "darkColorScheme": "Default",
+          "darkSchemeBackgroundColor": "#181a1b",
+          "darkSchemeTextColor": "#e8e6e3",
+          "engine": "cssFilter",
+          "fontFamily": "Open Sans",
+          "grayscale": 0,
+          "immediateModify": false,
+          "lightColorScheme": "Default",
+          "lightSchemeBackgroundColor": "#dcdad7",
+          "lightSchemeTextColor": "#181a1b",
+          "mode": 1,
+          "scrollbarColor": "",
+          "selectionColor": "auto",
+          "sepia": 0,
+          "styleSystemControls": false,
+          "stylesheet": "",
+          "textStroke": 0,
+          "useFont": false
+        },
+        "url": [
+          "*.sharepoint.com"
+        ]
+      },
+      {
+        "builtIn": true,
+        "theme": {
+          "brightness": 100,
+          "contrast": 100,
+          "darkColorScheme": "Default",
+          "darkSchemeBackgroundColor": "#181a1b",
+          "darkSchemeTextColor": "#e8e6e3",
+          "engine": "cssFilter",
+          "fontFamily": "Open Sans",
+          "grayscale": 0,
+          "immediateModify": false,
+          "lightColorScheme": "Default",
+          "lightSchemeBackgroundColor": "#dcdad7",
+          "lightSchemeTextColor": "#181a1b",
+          "mode": 1,
+          "scrollbarColor": "",
+          "selectionColor": "auto",
+          "sepia": 0,
+          "styleSystemControls": false,
+          "stylesheet": "",
+          "textStroke": 0,
+          "useFont": false
+        },
+        "url": [
+          "docs.google.com"
+        ]
+      },
+      {
+        "builtIn": true,
+        "theme": {
+          "brightness": 100,
+          "contrast": 100,
+          "darkColorScheme": "Default",
+          "darkSchemeBackgroundColor": "#181a1b",
+          "darkSchemeTextColor": "#e8e6e3",
+          "engine": "cssFilter",
+          "fontFamily": "Open Sans",
+          "grayscale": 0,
+          "immediateModify": false,
+          "lightColorScheme": "Default",
+          "lightSchemeBackgroundColor": "#dcdad7",
+          "lightSchemeTextColor": "#181a1b",
+          "mode": 1,
+          "scrollbarColor": "",
+          "selectionColor": "auto",
+          "sepia": 0,
+          "styleSystemControls": false,
+          "stylesheet": "",
+          "textStroke": 0,
+          "useFont": false
+        },
+        "url": [
+          "onedrive.live.com"
+        ]
+      }
+    ],
+    "detectDarkTheme": true,
+    "enableContextMenus": false,
+    "enableForPDF": true,
+    "enableForProtectedPages": false,
+    "enabled": false,
+    "enabledByDefault": true,
+    "fetchNews": true,
+    "presets": [],
+    "previewNewDesign": false,
+    "previewNewestDesign": false,
+    "schemeVersion": 2,
+    "syncSettings": true,
+    "syncSitesFixes": false,
+    "theme": {
+      "brightness": 100,
+      "contrast": 100,
+      "darkColorScheme": "Default",
+      "darkSchemeBackgroundColor": "#181a1b",
+      "darkSchemeTextColor": "#e8e6e3",
+      "engine": "dynamicTheme",
+      "fontFamily": "Open Sans",
+      "grayscale": 0,
+      "immediateModify": false,
+      "lightColorScheme": "Default",
+      "lightSchemeBackgroundColor": "#dcdad7",
+      "lightSchemeTextColor": "#181a1b",
+      "mode": 1,
+      "scrollbarColor": "",
+      "selectionColor": "auto",
+      "sepia": 0,
+      "styleSystemControls": false,
+      "stylesheet": "",
+      "textStroke": 0,
+      "useFont": false
+    },
+    "time": {
+      "activation": "18:00",
+      "deactivation": "9:00"
+    }
+  }
+}

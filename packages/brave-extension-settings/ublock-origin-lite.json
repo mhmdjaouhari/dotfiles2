@@ -1,0 +1,25 @@
+{
+  "id": "ddkjiahejlhfcafbddmgiahcphecmpfh",
+  "local": {
+    "rulesetConfig": {
+      "autoReload": true,
+      "developerMode": false,
+      "enabledRulesets": [
+        "ublock-filters",
+        "easylist",
+        "easyprivacy",
+        "pgl",
+        "ublock-badware",
+        "urlhaus-full",
+        "ara-0",
+        "fra-0"
+      ],
+      "hasBroadHostPermissions": true,
+      "popupBlockMode": true,
+      "showBlockedCount": true,
+      "strictBlockMode": true,
+      "userScripts": false,
+      "version": "2026.1204.2038"
+    }
+  }
+}

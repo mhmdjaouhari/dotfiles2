@@ -53,6 +53,23 @@ while IFS= read -r entry; do
     copy_entry "$src" "$dst"
 done < <(manifest_entries)
 
+# Brave extension settings (packages/brave-extension-settings, exported by sync.sh) go
+# into Brave's own storage databases, so Brave must be closed. Extensions Brave hasn't
+# installed yet (fresh machine, see setup.sh) are skipped: re-run once they are in.
+BES="$REPO_DIR/packages/brave-extension-settings"
+if [ -d "$BES" ] && [ -d "$HOME/.config/BraveSoftware/Brave-Browser/Default" ]; then
+    if [ $DRY = 0 ] && pgrep -x brave >/dev/null; then
+        warn "Brave is running: extension settings not applied (close it and re-run ./install.sh)"
+    else
+        info "Brave extension settings"
+        args=(import "$BES" --backup "$BACKUP/brave-extension-settings")
+        [ $DRY = 1 ] && args+=(--dry-run)
+        rc=0; brave_ext_settings "${args[@]}" || rc=$?
+        [ $rc = 2 ] && warn "Some extensions aren't installed in Brave yet: start Brave once, close it, re-run ./install.sh"
+        [ $rc = 1 ] && warn "Brave extension settings not applied"
+    fi
+fi
+
 if [ $DRY = 1 ]; then
     info "Dry run, nothing written."
     exit 0

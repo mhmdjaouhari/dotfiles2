@@ -151,6 +151,15 @@ if [ -f "$BRAVE_PROFILE/Preferences" ] && command -v jq >/dev/null; then
             printf '%s  # %s\n' "$id" "$(ext_name "$id")"
         done
     } > "$REPO_DIR/packages/brave-extensions.txt"
+
+    # Their settings, as JSON (allowlisted extensions/keys only, see brave-ext-settings.py).
+    info "Brave extension settings -> packages/brave-extension-settings/"
+    if brave_ext_settings export "$WORK/brave-ext"; then
+        mkdir -p "$REPO_DIR/packages/brave-extension-settings"
+        rsync -a --delete --checksum "$WORK/brave-ext/" "$REPO_DIR/packages/brave-extension-settings/"
+    else
+        warn "Brave extension settings export failed (repo copy left as-is)"
+    fi
 fi
 
 cd "$REPO_DIR"

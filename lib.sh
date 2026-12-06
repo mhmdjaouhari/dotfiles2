@@ -40,3 +40,17 @@ copy_entry() {
         rsync -a "$@" "$src" "$(dirname "$dst")/"
     fi
 }
+
+# Run brave-ext-settings.py (needs plyvel): the system python-plyvel if installed,
+# else through uv (plyvel has no wheel for Python 3.14 yet, hence 3.12; uv downloads
+# it on first use and caches it).
+brave_ext_settings() {
+    if python3 -c 'import plyvel' 2>/dev/null; then
+        python3 -I "$REPO_DIR/brave-ext-settings.py" "$@"
+    elif command -v uv >/dev/null; then
+        uv run --quiet --no-project --python 3.12 --with plyvel python -I "$REPO_DIR/brave-ext-settings.py" "$@"
+    else
+        warn "plyvel not available (install python-plyvel or uv), Brave extension settings skipped"
+        return 1
+    fi
+}
