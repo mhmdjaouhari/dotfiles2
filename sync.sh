@@ -118,6 +118,41 @@ if command -v codium >/dev/null; then
         > "$REPO_DIR/packages/vscodium-extensions.txt" || true
 fi
 
+# 4. Brave extension list (Default profile): extensions installed by hand from the
+#    Chrome Web Store (location 1 = INTERNAL), not Brave's built-ins or external ones.
+#    Names are resolved in English from each extension's own manifest, since the
+#    Preferences copy follows the UI language (toggle-lang) and would churn the diff.
+BRAVE_PROFILE="$HOME/.config/BraveSoftware/Brave-Browser/Default"
+if [ -f "$BRAVE_PROFILE/Preferences" ] && command -v jq >/dev/null; then
+    info "Brave extensions -> packages/brave-extensions.txt"
+    ext_name() {  # $1 = extension id
+        local d m name key loc
+        d=$(printf '%s\n' "$BRAVE_PROFILE/Extensions/$1"/*/ | sort -V | tail -n1)
+        m="$d/manifest.json"
+        [ -f "$m" ] || return 0
+        name=$(jq -r '.name // empty' "$m")
+        if [[ $name =~ ^__MSG_(.+)__$ ]]; then
+            key=${BASH_REMATCH[1]}
+            for loc in en en_US en_GB "$(jq -r '.default_locale // empty' "$m")"; do
+                [ -f "$d/_locales/$loc/messages.json" ] || continue
+                name=$(jq -r --arg k "${key,,}" \
+                    'to_entries | map(select(.key | ascii_downcase == $k)) | .[0].value.message // empty' \
+                    "$d/_locales/$loc/messages.json")
+                [ -n "$name" ] && break
+            done
+        fi
+        printf '%s' "$name"
+    }
+    {
+        echo "# Brave extensions (Chrome Web Store ids), exported by sync.sh, installed by setup.sh."
+        jq -r '.extensions.settings // {} | to_entries[]
+               | select(.value.location == 1 and .value.from_webstore == true) | .key' \
+            "$BRAVE_PROFILE/Preferences" | sort | while IFS= read -r id; do
+            printf '%s  # %s\n' "$id" "$(ext_name "$id")"
+        done
+    } > "$REPO_DIR/packages/brave-extensions.txt"
+fi
+
 cd "$REPO_DIR"
 git add -A home manifest.txt packages
 if git diff --cached --quiet; then

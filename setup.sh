@@ -121,4 +121,23 @@ if command -v codium >/dev/null; then
     fi
 fi
 
+# --- 11. Brave extensions (packages/brave-extensions.txt, exported by sync.sh)
+# Brave reads Chromium's "external extensions" dir: a <id>.json pointing at the Web Store
+# update URL makes it download the extension on its next start. On Linux Chromium adds
+# these disabled and shows an "extension added" alert (menu ⋮) to enable each one; an
+# extension removed in the browser afterwards is remembered and not reinstalled.
+EXT_DIR=/usr/share/chromium/extensions
+BRAVE_PREFS="$HOME/.config/BraveSoftware/Brave-Browser/Default/Preferences"
+if command -v brave >/dev/null && [ -s "$REPO_DIR/packages/brave-extensions.txt" ]; then
+    have=""
+    [ -f "$BRAVE_PREFS" ] && have=$(jq -r '.extensions.settings // {} | keys[]' "$BRAVE_PREFS" 2>/dev/null || true)
+    while IFS= read -r id; do
+        grep -qx "$id" <<<"$have" && continue
+        [ -f "$EXT_DIR/$id.json" ] && continue
+        info "Brave: queueing extension $id (installs on next Brave start)"
+        printf '{ "external_update_url": "https://clients2.google.com/service/update2/crx" }\n' \
+            | sudo install -D -m 644 /dev/stdin "$EXT_DIR/$id.json"
+    done < <(list "$REPO_DIR/packages/brave-extensions.txt")
+fi
+
 info "Setup complete. Log out and back in for the shell change to apply."

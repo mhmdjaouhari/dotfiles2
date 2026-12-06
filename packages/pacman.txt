@@ -11,8 +11,9 @@ nautilus            # FILE_MANAGER in hypr/config/variables.lua
 gnome-text-editor   # EDITOR
 gnome-calculator    # CALCULATOR
 mpv                 # media player (windowrules.lua opacity rule)
-brave-bin           # BROWSER
+brave-bin           # BROWSER (extensions: packages/brave-extensions.txt)
 rsync
+jq                  # sync.sh/setup.sh: Brave extension list
 hyprpolkitagent       # user service, enabled by setup.sh and started from hypr/config/autostart.lua
 openssh               # ssh-agent.socket, enabled by setup.sh
 kdeconnect            # daemon starts via its own /etc/xdg/autostart entry

@@ -1,0 +1,10 @@
+# Brave extensions (Chrome Web Store ids), exported by sync.sh, installed by setup.sh.
+bbdpgcaljkaaigfcomhidmneffjjjfgp  # uBlock Origin Scope
+ddkjiahejlhfcafbddmgiahcphecmpfh  # uBlock Origin Lite
+eimadpbcbfnmbkopoojfekhnkhdbieeh  # Dark Reader
+jplgfhpmjnbigmhklmmbgecoobifkmpa  # Proton VPN: Fast & Secure
+kcmipingpfbohfjckomimmahknoddnke  # Vicinae Integration
+ldpochfccmkkmhdbclfhpagapcfdljkj  # Decentraleyes
+mnjggcdmjocbbbhaepdhchncahnbgone  # SponsorBlock for YouTube - Skip Sponsorships
+nngceckbapebfimnlniiiahkandclblb  # Bitwarden Password Manager
+ppdjgkniggbikifojmkindmbhppmoell  # FocusTube - Shorts, Reels & Feed Blocker
