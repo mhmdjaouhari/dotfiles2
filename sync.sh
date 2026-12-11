@@ -22,6 +22,11 @@ scrub() {
     if [ -f "$a" ]; then
         perl -0pi -e 's/,((?:\s*\/\/[^\n]*)*\s*)"crash-reporter-id"\s*:\s*"[^"]*"/$1/' "$a"
     fi
+    # Vicinae's KeePassXC extension: blank the vault path (restored by install.sh).
+    local v="$1/.config/vicinae/settings.json"
+    if [ -f "$v" ]; then
+        perl -0pi -e 's/("\@system7\/store\.vicinae\.keepassxc"\s*:\s*\{.*?"database"\s*:\s*)"[^"]*"/$1""/s' "$v"
+    fi
     # Absolute home paths -> portable token (restored by install.sh).
     replace_in_text_files "$1" "$HOME" "$HOME_TOKEN"
 }

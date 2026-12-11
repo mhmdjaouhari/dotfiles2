@@ -25,6 +25,14 @@ if [ -f "$HOME/$NS" ] && [ -f "$TMP/home/$NS" ]; then
     [ -n "$loc" ] && printf '\n%s' "$loc" >> "$TMP/home/$NS"
 fi
 
+# sync.sh blanks the KeePassXC vault path in Vicinae's settings; keep this machine's one.
+VS=.config/vicinae/settings.json
+KP='("\@system7\/store\.vicinae\.keepassxc"\s*:\s*\{.*?"database"\s*:\s*)"([^"]*)"'
+if [ -f "$HOME/$VS" ] && [ -f "$TMP/home/$VS" ]; then
+    db=$(KP="$KP" perl -0ne 'print $2 if /$ENV{KP}/s' "$HOME/$VS")
+    [ -n "$db" ] && KP="$KP" DB="$db" perl -0pi -e 's/$ENV{KP}/$1"$ENV{DB}"/s' "$TMP/home/$VS"
+fi
+
 while IFS= read -r entry; do
     src="$TMP/home/$entry"
     dst="$HOME/$entry"

@@ -44,9 +44,11 @@ RULES = {
     },
     "eimadpbcbfnmbkopoojfekhnkhdbieeh": {  # Dark Reader
         "file": "dark-reader",
-        # location = latitude/longitude for sunset/sunrise automation.
-        "local": {"exclude": ["installation", "displayedNews", "location"]},
-        "sync": {"exclude": ["installation", "displayedNews", "location"]},
+        # location = latitude/longitude for sunset/sunrise automation; enabledFor /
+        # disabledFor = per-site lists (browsing habits). Import leaves keys missing
+        # from the export alone, so each machine keeps its own site lists.
+        "local": {"exclude": ["installation", "displayedNews", "location", "enabledFor", "disabledFor"]},
+        "sync": {"exclude": ["installation", "displayedNews", "location", "enabledFor", "disabledFor"]},
     },
     "mnjggcdmjocbbbhaepdhchncahnbgone": {  # SponsorBlock
         "file": "sponsorblock",
