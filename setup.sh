@@ -91,6 +91,18 @@ if [ "${1:-}" != "--no-install" ]; then
     "$REPO_DIR/install.sh"
 fi
 
+# --- 8b. Noctalia location (weather, night light): the repo ships the author's city
+NC="$HOME/.config/noctalia/config.toml"
+if [ -f "$NC" ] && [ -t 0 ]; then
+    cur=$(perl -0ne 'print $1 if /^\[location\]\n(?:(?!\[)[^\n]*\n)*?address\s*=\s*"([^"]*)"/m' "$NC")
+    read -rp ":: Noctalia location as \"City, Country\" (Enter keeps \"$cur\", 'auto' locates by IP): " loc
+    if [ "$loc" = auto ]; then
+        perl -0pi -e 's/^(\[location\]\n(?:(?!\[)[^\n]*\n)*?auto_locate\s*=\s*)\w+/${1}true/m' "$NC"
+    elif [ -n "$loc" ]; then
+        LOC="${loc//\"/}" perl -0pi -e 's/^(\[location\]\n(?:(?!\[)[^\n]*\n)*?address\s*=\s*)"[^"]*"/$1"$ENV{LOC}"/m' "$NC"
+    fi
+fi
+
 # --- 9. Startup: systemd user units (start at next login)
 # tailscaled is a system unit, not a user one.
 if command -v tailscale >/dev/null; then

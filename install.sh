@@ -18,13 +18,6 @@ trap 'rm -rf "$TMP"' EXIT
 copy_entry "$STORE" "$TMP/home"
 replace_in_text_files "$TMP/home" "$HOME_TOKEN" "$HOME"
 
-# sync.sh strips Noctalia's [location]; keep this machine's one if it has it.
-NS=.local/state/noctalia/settings.toml
-if [ -f "$HOME/$NS" ] && [ -f "$TMP/home/$NS" ]; then
-    loc=$(perl -0ne 'print $1 if /^(\[location\]\n(?:(?!\[)[^\n]*\n)*)/m' "$HOME/$NS")
-    [ -n "$loc" ] && printf '\n%s' "$loc" >> "$TMP/home/$NS"
-fi
-
 # sync.sh blanks the KeePassXC vault path in Vicinae's settings; keep this machine's one.
 VS=.config/vicinae/settings.json
 KP='("\@system7\/store\.vicinae\.keepassxc"\s*:\s*\{.*?"database"\s*:\s*)"([^"]*)"'

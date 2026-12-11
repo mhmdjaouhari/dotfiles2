@@ -52,8 +52,8 @@ To track more files, add their `$HOME`-relative path to `manifest.txt` and run `
 
 ## Privacy
 
-`sync.sh` → `scrub()` removes Noctalia's `[location]` (lat/long), blanks the KeePassXC
-vault path in Vicinae's settings and rewrites absolute home paths to `@HOME@`.
-`install.sh` expands `@HOME@` back and keeps the target machine's existing `[location]`
-and vault path. `brave-ext-settings.py` leaves out Dark Reader's per-site lists
+`sync.sh` → `scrub()` blanks the KeePassXC vault path in Vicinae's settings and rewrites
+absolute home paths to `@HOME@`. `install.sh` expands `@HOME@` back and keeps the target
+machine's existing vault path. Noctalia's location (`[location]` in
+`~/.config/noctalia/config.toml`) is tracked as a city name; `setup.sh` asks for yours. `brave-ext-settings.py` leaves out Dark Reader's per-site lists
 (`enabledFor`/`disabledFor`); importing doesn't touch them, so each machine keeps its own.
