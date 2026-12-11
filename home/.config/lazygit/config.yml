@@ -1,0 +1,20 @@
+git:
+  # Diff renderers for the main panel; press `|` / `\` to cycle.
+  diffRenderers:
+    # Fast split view (default).
+    - name: delta
+      type: stdinFilter
+      colorArg: always
+      command: delta --{{colorScheme}} --paging=never --side-by-side --line-numbers --width={{width}} --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    # Structural (syntax-aware) split view; slower on big diffs.
+    - name: difftastic
+      type: extDiff
+      command: difft --color=always --display=side-by-side --background={{colorScheme}} --context={{diffContext}} --width={{width}}
+    # hunk's split view; ~0.3s startup per diff. TERM=dumb + a LAZYGIT* var
+    # makes `hunk pager` print a static render instead of opening its TUI.
+    - name: hunk
+      type: stdinFilter
+      colorArg: never
+      command: env TERM=dumb LAZYGIT_HUNK=1 hunk pager --mode split
+    - name: git
+      type: rawGit

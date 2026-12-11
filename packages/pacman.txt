@@ -46,6 +46,8 @@ git
 base-devel
 neovim
 lazygit
+git-delta           # lazygit side-by-side diffs (.config/lazygit/config.yml)
+difftastic          # lazygit structural diffs (cycle with |)
 ripgrep
 fd
 fzf

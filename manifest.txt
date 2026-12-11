@@ -121,3 +121,7 @@ Pictures/bg
 # in hypr/config/binds.lua). It writes ~/.config/locale.conf on every toggle, so that
 # file is machine-local and not tracked.
 .local/bin/toggle-lang
+
+# --- lazygit: diff renderers for the main panel (delta side-by-side by default;
+# `|` cycles to difftastic, hunk, plain git)
+.config/lazygit/config.yml
